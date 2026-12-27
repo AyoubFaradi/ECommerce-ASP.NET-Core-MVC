@@ -1,0 +1,52 @@
+@model AdminOrderListViewModel
+@{
+    ViewData["Title"] = "Commandes";
+}
+<div class="page-header"><h1>Commandes</h1></div>
+<form method="get" class="filters">
+    <div><label class="form-label" for="customer">Client</label><input class="form-control" id="customer" name="customer" value="@Model.Filter.Customer" placeholder="Nom ou e-mail" /></div>
+    <div>
+        <label class="form-label" for="status">Statut</label>
+        <select class="form-select" id="status" name="status">
+            <option value="">Tous</option>
+            @foreach (OrderStatus status in Enum.GetValues<OrderStatus>())
+            {
+                <option value="@status" selected="@(status == Model.Filter.Status)">@status.GetDisplayName()</option>
+            }
+        </select>
+    </div>
+    <div><label class="form-label" for="fromDate">Du</label><input class="form-control" type="date" id="fromDate" name="fromDate" value="@Model.Filter.FromDate?.ToString("yyyy-MM-dd")" /></div>
+    <div><label class="form-label" for="toDate">Au</label><input class="form-control" type="date" id="toDate" name="toDate" value="@Model.Filter.ToDate?.ToString("yyyy-MM-dd")" /></div>
+    <button class="btn btn-outline-primary">Filtrer</button>
+    <a class="btn btn-link" asp-action="Index">Effacer</a>
+</form>
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Commande</th><th>Client</th><th>Date</th><th>Paiement</th><th>Statut</th><th class="num">Total</th><th></th></tr></thead>
+        <tbody>
+            @foreach (Order order in Model.Orders.Items)
+            {
+                Payment? lastPayment = order.Payments.OrderBy(p => p.PaymentId).LastOrDefault();
+                <tr>
+                    <td class="fw-semibold">@order.Number</td>
+                    <td>@order.User.FullName<br /><span class="small text-secondary">@order.User.Email</span></td>
+                    <td>@order.OrderDate.ToString("g")</td>
+                    <td>
+                        @if (lastPayment != null)
+                        {
+                            <partial name="_PaymentStatus" model="lastPayment.Status" />
+                        }
+                    </td>
+                    <td><partial name="_OrderStatus" model="order.Status" /></td>
+                    <td class="num">@order.Total.ToString("C")</td>
+                    <td class="num"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@order.OrderId">Ouvrir</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Orders.Items.Count == 0)
+    {
+        <p class="text-secondary text-center my-4">Aucune commande ne correspond à ces critères.</p>
+    }
+</div>
+<partial name="_Pagination" model="Model.Orders" />

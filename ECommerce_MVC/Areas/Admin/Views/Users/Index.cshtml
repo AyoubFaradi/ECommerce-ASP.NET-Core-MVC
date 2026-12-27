@@ -1,0 +1,42 @@
+@model UserListViewModel
+@{
+    ViewData["Title"] = "Utilisateurs";
+}
+<div class="page-header"><h1>Utilisateurs</h1></div>
+<form method="get" class="filters">
+    <div><label class="form-label" for="search">Recherche</label><input class="form-control" id="search" name="search" value="@Model.Search" placeholder="Nom ou e-mail" /></div>
+    <div>
+        <label class="form-label" for="role">Rôle</label>
+        <select class="form-select" id="role" name="role">
+            <option value="">Tous</option>
+            @foreach (string role in AppRoles.All)
+            {
+                <option value="@role" selected="@(role == Model.Role)">@AppRoles.GetLabel(role)</option>
+            }
+        </select>
+    </div>
+    <button class="btn btn-outline-primary">Filtrer</button>
+</form>
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Nom</th><th>Rôle</th><th>Inscrit le</th><th class="num">Commandes</th><th>Compte</th><th></th></tr></thead>
+        <tbody>
+            @foreach (UserRowViewModel user in Model.Users.Items)
+            {
+                <tr>
+                    <td><span class="fw-semibold">@user.FullName</span><br /><span class="small text-secondary">@user.Email</span></td>
+                    <td>@AppRoles.GetLabel(user.Role)</td>
+                    <td>@user.CreatedAt.ToString("d")</td>
+                    <td class="num">@user.OrderCount</td>
+                    <td><partial name="_ActiveTag" model="user.IsActive" /></td>
+                    <td class="num"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@user.Id">Ouvrir</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Users.Items.Count == 0)
+    {
+        <p class="text-secondary text-center my-4">Aucun utilisateur trouvé.</p>
+    }
+</div>
+<partial name="_Pagination" model="Model.Users" />

@@ -1,0 +1,44 @@
+@model StockMovementFormViewModel
+@{
+    Product product = Model.Product!;
+    ViewData["Title"] = $"Stock de {product.Name}";
+}
+<div class="page-header">
+    <h1>Stock : @product.Name</h1>
+    <a class="btn btn-outline-primary" asp-action="Index">Retour au stock</a>
+</div>
+<div class="row g-4">
+    <div class="col-xl-4">
+        <form asp-action="Move" method="post" class="panel">
+            <input type="hidden" asp-for="ProductId" />
+            <p class="fs-4 mb-3"><partial name="_StockLevel" model="product" /></p>
+            <div class="mb-3">
+                <label asp-for="Type" class="form-label"></label>
+                <select asp-for="Type" asp-items="Html.GetEnumSelectList<StockMovementType>()" class="form-select"></select>
+                <span asp-validation-for="Type"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" min="1" class="form-control" />
+                <span asp-validation-for="Quantity"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="SupplierId" class="form-label"></label>
+                <select asp-for="SupplierId" asp-items="Model.Suppliers" class="form-select"><option value="">Aucun</option></select>
+                <span asp-validation-for="SupplierId"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Reason" class="form-label"></label>
+                <input asp-for="Reason" class="form-control" placeholder="Ex. : livraison, casse, inventaire" />
+                <span asp-validation-for="Reason"></span>
+            </div>
+            <button class="btn btn-primary">Enregistrer le mouvement</button>
+        </form>
+    </div>
+    <div class="col-xl-8">
+        <div class="panel">
+            <h2>10 derniers mouvements</h2>
+            <partial name="_StockMovements" model="Model.RecentMovements" />
+        </div>
+    </div>
+</div>

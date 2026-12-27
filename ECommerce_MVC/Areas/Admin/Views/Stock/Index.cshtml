@@ -1,0 +1,43 @@
+@model StockListViewModel
+@{
+    ViewData["Title"] = "Stock";
+}
+<div class="page-header">
+    <h1>Stock</h1>
+    <a class="btn btn-outline-primary" asp-action="History"><i class="bi bi-clock-history" aria-hidden="true"></i> Historique des mouvements</a>
+</div>
+<form method="get" class="filters">
+    <div><label class="form-label" for="search">Recherche</label><input class="form-control" id="search" name="search" value="@Model.Search" placeholder="Nom du produit" /></div>
+    <div>
+        <label class="form-label" for="level">Niveau</label>
+        <select class="form-select" id="level" name="level">
+            <option value="">Tous</option>
+            <option value="low" selected="@(Model.Level == "low")">Stock faible</option>
+            <option value="out" selected="@(Model.Level == "out")">Rupture</option>
+        </select>
+    </div>
+    <button class="btn btn-outline-primary">Filtrer</button>
+</form>
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Produit</th><th>Catégorie</th><th class="num">Quantité</th><th class="num">Seuil faible</th><th>Niveau</th><th></th></tr></thead>
+        <tbody>
+            @foreach (Product product in Model.Products.Items)
+            {
+                <tr>
+                    <td><img class="thumb me-2" src="@(product.ImageUrl ?? "/images/placeholder.svg")" alt="" />@product.Name</td>
+                    <td>@product.Category.Name</td>
+                    <td class="num">@product.StockQuantity</td>
+                    <td class="num">@product.LowStockThreshold</td>
+                    <td><partial name="_StockLevel" model="product" /></td>
+                    <td class="num"><a class="btn btn-sm btn-outline-primary" asp-action="Move" asp-route-id="@product.ProductId">Entrée / sortie</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Products.Items.Count == 0)
+    {
+        <p class="text-secondary text-center my-4">Aucun produit ne correspond à ces critères.</p>
+    }
+</div>
+<partial name="_Pagination" model="Model.Products" />

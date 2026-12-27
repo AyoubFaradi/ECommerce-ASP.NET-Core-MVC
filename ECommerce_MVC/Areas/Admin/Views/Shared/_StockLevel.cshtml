@@ -1,0 +1,13 @@
+@model Product
+@if (Model.StockQuantity == 0)
+{
+    <span class="stock stock-out">Rupture</span>
+}
+else if (Model.StockQuantity <= Model.LowStockThreshold)
+{
+    <span class="stock stock-low">Faible : @Model.StockQuantity</span>
+}
+else
+{
+    <span class="stock stock-ok">@Model.StockQuantity en stock</span>
+}

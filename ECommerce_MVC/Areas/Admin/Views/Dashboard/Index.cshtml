@@ -1,0 +1,107 @@
+@using System.Globalization
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+    decimal maxRevenue = Math.Max(1, Model.MonthlySales.Max(m => m.Revenue));
+    int maxOrders = Math.Max(1, Model.OrdersByStatus.Values.DefaultIfEmpty(0).Max());
+
+    // Le CSS attend un point décimal, quelle que soit la langue du site.
+    string Percent(decimal value, decimal max) => (value * 100 / max).ToString("0.#", CultureInfo.InvariantCulture) + "%";
+}
+<div class="page-header"><h1>Tableau de bord</h1></div>
+
+<div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
+    <div class="col"><div class="stat"><div class="label">Chiffre d'affaires encaissé</div><div class="value">@Model.Revenue.ToString("C")</div></div></div>
+    <div class="col"><a class="stat" asp-controller="Orders" asp-action="Index"><div class="label">Commandes</div><div class="value">@Model.OrderCount</div></a></div>
+    <div class="col"><a class="stat" asp-controller="Orders" asp-action="Index" asp-route-status="Pending"><div class="label">Commandes en attente</div><div class="value">@Model.PendingOrderCount</div></a></div>
+    <div class="col"><a class="stat" asp-controller="Users" asp-action="Index" asp-route-role="Customer"><div class="label">Clients</div><div class="value">@Model.CustomerCount</div></a></div>
+    <div class="col"><a class="stat" asp-controller="Products" asp-action="Index"><div class="label">Produits</div><div class="value">@Model.ProductCount</div></a></div>
+    <div class="col"><a class="stat" asp-controller="Stock" asp-action="Index" asp-route-level="low"><div class="label">Stock faible</div><div class="value stock-low">@Model.LowStockCount</div></a></div>
+    <div class="col"><a class="stat" asp-controller="Stock" asp-action="Index" asp-route-level="out"><div class="label">Rupture de stock</div><div class="value stock-out">@Model.OutOfStockCount</div></a></div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-xl-7">
+        <section class="panel h-100">
+            <h2>Chiffre d'affaires des 6 derniers mois</h2>
+            <div class="column-chart">
+                @foreach (MonthlySalesViewModel month in Model.MonthlySales)
+                {
+                    <div class="column" tabindex="0" aria-label="@month.Month.ToString("MMMM yyyy") : @month.Revenue.ToString("C"), @month.OrderCount paiement(s)">
+                        <span class="amount">@month.Revenue.ToString("C0")</span>
+                        <div class="bar" style="height:@Percent(month.Revenue * 0.85m, maxRevenue)"></div>
+                        <span class="tip">@month.Revenue.ToString("C"), @month.OrderCount paiement(s)</span>
+                    </div>
+                }
+            </div>
+            <div class="chart-labels" aria-hidden="true">
+                @foreach (MonthlySalesViewModel month in Model.MonthlySales)
+                {
+                    <span>@month.Month.ToString("MMM")</span>
+                }
+            </div>
+            <p class="small text-secondary mt-3 mb-0">Somme des paiements reçus, au mois du paiement. Les commandes annulées ou non payées ne sont pas comptées.</p>
+        </section>
+    </div>
+    <div class="col-xl-5">
+        <section class="panel h-100">
+            <h2>Commandes par statut</h2>
+            @foreach (OrderStatus status in Enum.GetValues<OrderStatus>())
+            {
+                int count = Model.OrdersByStatus.GetValueOrDefault(status);
+                <div class="row-bar" title="@status.GetDisplayName() : @count commande(s)">
+                    <span>@status.GetDisplayName()</span>
+                    <div>
+                        @if (count > 0)
+                        {
+                            <div class="fill" style="width:@Percent(count, maxOrders)"></div>
+                        }
+                    </div>
+                    <span class="num fw-semibold">@count</span>
+                </div>
+            }
+        </section>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-7">
+        <section class="panel h-100">
+            <h2>Dernières commandes</h2>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Commande</th><th>Client</th><th>Date</th><th>Statut</th><th class="num">Total</th></tr></thead>
+                    <tbody>
+                        @foreach (Order order in Model.LatestOrders)
+                        {
+                            <tr>
+                                <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@order.OrderId">@order.Number</a></td>
+                                <td>@order.User.FullName</td>
+                                <td>@order.OrderDate.ToString("d")</td>
+                                <td><partial name="_OrderStatus" model="order.Status" /></td>
+                                <td class="num">@order.Total.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <div class="col-xl-5">
+        <section class="panel h-100">
+            <h2>Produits à réapprovisionner</h2>
+            @if (Model.ProductsToRestock.Count == 0)
+            {
+                <p class="text-secondary mb-0">Tous les stocks sont suffisants.</p>
+            }
+            @foreach (Product product in Model.ProductsToRestock)
+            {
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <img class="thumb" src="@(product.ImageUrl ?? "/images/placeholder.svg")" alt="" />
+                    <div class="flex-grow-1">@product.Name<br /><partial name="_StockLevel" model="product" /></div>
+                    <a class="btn btn-sm btn-outline-primary" asp-controller="Stock" asp-action="Move" asp-route-id="@product.ProductId">Réapprovisionner</a>
+                </div>
+            }
+        </section>
+    </div>
+</div>

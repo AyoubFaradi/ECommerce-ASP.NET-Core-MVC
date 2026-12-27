@@ -1,0 +1,74 @@
+@model Order
+@{
+    ViewData["Title"] = $"Commande {Model.Number}";
+    OrderStatus[] nextStatuses = OrderService.GetNextStatuses(Model.Status);
+}
+<div class="page-header">
+    <div>
+        <h1>Commande @Model.Number</h1>
+        <span class="text-secondary">@Model.OrderDate.ToString("d MMMM yyyy à HH:mm")</span>
+    </div>
+    <partial name="_OrderStatus" model="Model.Status" />
+</div>
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="panel mb-4"><h2>Articles</h2><partial name="_OrderLines" model="Model" /></div>
+        <div class="panel">
+            <h2>Paiements</h2>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Date</th><th>Mode</th><th>Statut</th><th>Référence</th><th class="num">Montant</th></tr></thead>
+                    <tbody>
+                        @foreach (Payment payment in Model.Payments.OrderBy(p => p.PaymentId))
+                        {
+                            <tr>
+                                <td>@((payment.PaidAt ?? payment.CreatedAt).ToString("g"))</td>
+                                <td>@payment.Method.GetDisplayName()</td>
+                                <td><partial name="_PaymentStatus" model="payment.Status" /></td>
+                                <td>@(payment.TransactionReference ?? "-")</td>
+                                <td class="num">@payment.Amount.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="panel mb-3">
+            <h2>Changer le statut</h2>
+            @if (nextStatuses.Length == 0)
+            {
+                <p class="text-secondary mb-0">Cette commande est terminée : son statut est définitif.</p>
+            }
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (OrderStatus next in nextStatuses)
+                {
+                    bool isCancel = next == OrderStatus.Cancelled;
+                    <form asp-action="UpdateStatus" asp-route-id="@Model.OrderId" method="post" data-confirm="@(isCancel ? "Annuler cette commande ? Les articles seront remis en stock." : $"Passer la commande au statut « {next.GetDisplayName()} » ?")">
+                        <input type="hidden" name="currentStatus" value="@Model.Status" />
+                        <input type="hidden" name="newStatus" value="@next" />
+                        <button class="btn @(isCancel ? "btn-outline-danger" : "btn-primary")">@(isCancel ? "Annuler la commande" : $"Passer à « {next.GetDisplayName()} »")</button>
+                    </form>
+                }
+            </div>
+        </div>
+        <div class="panel mb-3"><h2>Montant</h2><partial name="_OrderTotals" model="Model" /></div>
+        <div class="panel mb-3">
+            <h2>Client</h2>
+            <p class="mb-2">@Model.User.FullName<br />@Model.User.Email<br />@Model.User.PhoneNumber</p>
+            <p class="mb-0"><strong>Livraison</strong><br />@Model.ShippingAddress</p>
+        </div>
+        <div class="panel">
+            <h2>Historique</h2>
+            @foreach (OrderStatusHistory change in Model.StatusHistory.OrderBy(h => h.ChangedAt))
+            {
+                <div class="mb-2">
+                    <partial name="_OrderStatus" model="change.Status" />
+                    <div class="small text-secondary">@change.ChangedAt.ToString("g"), par @change.ChangedBy</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<a class="btn btn-link px-0 mt-3" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Toutes les commandes</a>

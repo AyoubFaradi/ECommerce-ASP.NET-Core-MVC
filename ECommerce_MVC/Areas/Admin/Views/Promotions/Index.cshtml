@@ -1,0 +1,42 @@
+@model PagedList<Promotion>
+@{
+    ViewData["Title"] = "Promotions";
+}
+<div class="page-header">
+    <h1>Promotions</h1>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Ajouter un code promo</a>
+</div>
+<form method="get" class="filters">
+    <div><label class="form-label" for="search">Recherche</label><input class="form-control" id="search" name="search" value="@ViewBag.Search" placeholder="Code" /></div>
+    <button class="btn btn-outline-primary">Rechercher</button>
+</form>
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Code</th><th class="num">Remise</th><th>Début</th><th>Fin</th><th>État</th><th></th></tr></thead>
+        <tbody>
+            @foreach (Promotion promotion in Model.Items)
+            {
+                <tr>
+                    <td><span class="fw-semibold">@promotion.Code</span></td>
+                    <td class="num">@(promotion.DiscountType == DiscountType.Percentage ? $"{promotion.DiscountValue:0.##} %" : promotion.DiscountValue.ToString("C"))</td>
+                    <td>@promotion.StartDate.ToString("d")</td>
+                    <td>@promotion.EndDate.ToString("d")</td>
+                    <td><span class="tag @(promotion.IsValidNow ? "tag-good" : "tag-neutral")">@(promotion.IsValidNow ? "Valide" : promotion.IsActive ? "Hors période" : "Inactif")</span></td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@promotion.PromotionId">Modifier</a>
+                            <form asp-action="Delete" asp-route-id="@promotion.PromotionId" method="post" data-confirm="Supprimer définitivement « @promotion.Code » ?">
+                                <button class="btn btn-sm btn-outline-danger" aria-label="Supprimer @promotion.Code"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="text-secondary text-center my-4">Aucun code promo trouvé.</p>
+    }
+</div>
+<partial name="_Pagination" model="Model" />

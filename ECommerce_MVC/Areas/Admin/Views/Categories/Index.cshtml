@@ -1,0 +1,41 @@
+@model PagedList<Category>
+@{
+    ViewData["Title"] = "Catégories";
+}
+<div class="page-header">
+    <h1>Catégories</h1>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Ajouter une catégorie</a>
+</div>
+<form method="get" class="filters">
+    <div><label class="form-label" for="search">Recherche</label><input class="form-control" id="search" name="search" value="@ViewBag.Search" placeholder="Nom" /></div>
+    <button class="btn btn-outline-primary">Rechercher</button>
+</form>
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Nom</th><th>Description</th><th class="num">Produits</th><th>Visibilité</th><th></th></tr></thead>
+        <tbody>
+            @foreach (Category category in Model.Items)
+            {
+                <tr>
+                    <td><span class="fw-semibold">@category.Name</span></td>
+                    <td>@category.Description</td>
+                    <td class="num">@category.Products.Count</td>
+                    <td><partial name="_ActiveTag" model="category.IsActive" /></td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@category.CategoryId">Modifier</a>
+                            <form asp-action="Delete" asp-route-id="@category.CategoryId" method="post" data-confirm="Supprimer définitivement « @category.Name » ?">
+                                <button class="btn btn-sm btn-outline-danger" aria-label="Supprimer @category.Name"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="text-secondary text-center my-4">Aucune catégorie trouvée.</p>
+    }
+</div>
+<partial name="_Pagination" model="Model" />

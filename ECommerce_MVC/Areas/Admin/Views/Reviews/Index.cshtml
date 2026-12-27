@@ -1,0 +1,32 @@
+@model PagedList<Review>
+@{
+    ViewData["Title"] = "Avis";
+}
+<div class="page-header"><h1>Avis des clients</h1></div>
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Produit</th><th>Client</th><th>Note</th><th>Commentaire</th><th>Date</th><th></th></tr></thead>
+        <tbody>
+            @foreach (Review review in Model.Items)
+            {
+                <tr>
+                    <td><a asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@review.ProductId">@review.Product.Name</a></td>
+                    <td>@review.User.FullName</td>
+                    <td><partial name="_Stars" model="(double)review.Rating" /></td>
+                    <td>@review.Comment</td>
+                    <td>@review.CreatedAt.ToString("d")</td>
+                    <td class="num">
+                        <form asp-action="Delete" asp-route-id="@review.ReviewId" method="post" data-confirm="Supprimer définitivement cet avis ?">
+                            <button class="btn btn-sm btn-outline-danger" aria-label="Supprimer l'avis de @review.User.FullName"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="text-secondary text-center my-4">Aucun avis publié.</p>
+    }
+</div>
+<partial name="_Pagination" model="Model" />

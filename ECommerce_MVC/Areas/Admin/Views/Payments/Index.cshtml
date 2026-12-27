@@ -1,0 +1,43 @@
+@model PagedList<Payment>
+@{
+    ViewData["Title"] = "Paiements";
+    PaymentStatus? selectedStatus = ViewBag.Status;
+}
+<div class="page-header"><h1>Historique des paiements</h1></div>
+<form method="get" class="filters">
+    <div>
+        <label class="form-label" for="status">Statut</label>
+        <select class="form-select" id="status" name="status" data-auto-submit>
+            <option value="">Tous</option>
+            @foreach (PaymentStatus status in Enum.GetValues<PaymentStatus>())
+            {
+                <option value="@status" selected="@(status == selectedStatus)">@status.GetDisplayName()</option>
+            }
+        </select>
+    </div>
+</form>
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Commande</th><th>Client</th><th>Créé le</th><th>Payé le</th><th>Mode</th><th>Référence</th><th>Statut</th><th class="num">Montant</th></tr></thead>
+        <tbody>
+            @foreach (Payment payment in Model.Items)
+            {
+                <tr>
+                    <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@payment.OrderId">@payment.Order.Number</a></td>
+                    <td>@payment.Order.User.FullName</td>
+                    <td>@payment.CreatedAt.ToString("d")</td>
+                    <td>@(payment.PaidAt?.ToString("d") ?? "-")</td>
+                    <td>@payment.Method.GetDisplayName()</td>
+                    <td>@(payment.TransactionReference ?? "-")</td>
+                    <td><partial name="_PaymentStatus" model="payment.Status" /></td>
+                    <td class="num">@payment.Amount.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="text-secondary text-center my-4">Aucun paiement trouvé.</p>
+    }
+</div>
+<partial name="_Pagination" model="Model" />

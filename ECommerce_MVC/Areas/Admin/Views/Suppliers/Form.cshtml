@@ -1,0 +1,31 @@
+@model SupplierFormViewModel
+@{
+    bool isNew = Model.SupplierId == 0;
+    ViewData["Title"] = isNew ? "Ajouter un fournisseur" : "Modifier le fournisseur";
+}
+<div class="page-header"><h1>@ViewData["Title"]</h1></div>
+<form asp-action="@(isNew ? "Create" : "Edit")" method="post" class="panel col-lg-7">
+    <input type="hidden" asp-for="SupplierId" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label"></label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address"></span>
+    </div>
+    <button class="btn btn-primary">Enregistrer</button>
+    <a class="btn btn-link" asp-action="Index">Annuler</a>
+</form>

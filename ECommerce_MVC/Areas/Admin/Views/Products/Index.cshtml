@@ -1,0 +1,62 @@
+@model AdminProductListViewModel
+@{
+    ViewData["Title"] = "Produits";
+}
+<div class="page-header">
+    <h1>Produits</h1>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Ajouter un produit</a>
+</div>
+<form method="get" class="filters">
+    <div><label class="form-label" for="search">Recherche</label><input class="form-control" id="search" name="search" value="@Model.Search" placeholder="Nom ou marque" /></div>
+    <div>
+        <label class="form-label" for="categoryId">Catégorie</label>
+        <select class="form-select" id="categoryId" name="categoryId" asp-items="Model.Categories"><option value="">Toutes</option></select>
+    </div>
+    <div>
+        <label class="form-label" for="isActive">Visibilité</label>
+        <select class="form-select" id="isActive" name="isActive">
+            <option value="">Tous</option>
+            <option value="true" selected="@(Model.IsActive == true)">Actifs</option>
+            <option value="false" selected="@(Model.IsActive == false)">Inactifs</option>
+        </select>
+    </div>
+    <button class="btn btn-outline-primary">Filtrer</button>
+</form>
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Produit</th><th>Catégorie</th><th class="num">Prix</th><th>Stock</th><th>Visibilité</th><th></th></tr></thead>
+        <tbody>
+            @foreach (Product product in Model.Products.Items)
+            {
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <img class="thumb" src="@(product.ImageUrl ?? "/images/placeholder.svg")" alt="" />
+                            <div><span class="fw-semibold">@product.Name</span><br /><span class="small text-secondary">@product.Brand.Name</span></div>
+                        </div>
+                    </td>
+                    <td>@product.Category.Name</td>
+                    <td class="num">@product.Price.ToString("C")</td>
+                    <td><partial name="_StockLevel" model="product" /></td>
+                    <td><partial name="_ActiveTag" model="product.IsActive" /></td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@product.ProductId">Modifier</a>
+                            <form asp-action="ToggleActive" asp-route-id="@product.ProductId" method="post">
+                                <button class="btn btn-sm btn-outline-secondary">@(product.IsActive ? "Désactiver" : "Activer")</button>
+                            </form>
+                            <form asp-action="Delete" asp-route-id="@product.ProductId" method="post" data-confirm="Supprimer définitivement « @product.Name » ?">
+                                <button class="btn btn-sm btn-outline-danger" aria-label="Supprimer @product.Name"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Products.Items.Count == 0)
+    {
+        <p class="text-secondary text-center my-4">Aucun produit ne correspond à ces critères.</p>
+    }
+</div>
+<partial name="_Pagination" model="Model.Products" />
