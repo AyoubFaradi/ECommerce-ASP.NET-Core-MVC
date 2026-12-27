@@ -2,8 +2,6 @@
 
 Application web E-Commerce développée avec ASP.NET Core MVC, C#, Entity Framework Core et Microsoft SQL Server.
 
-> **Projet académique.** La boutique est fictive : aucun produit n'est vendu. Le paiement en ligne est une simulation, aucune donnée bancaire n'est demandée et aucune banque n'est contactée.
-
 ## Sommaire
 
 1. [Présentation générale](#1-présentation-générale)
