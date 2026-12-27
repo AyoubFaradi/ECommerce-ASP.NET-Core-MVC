@@ -1,0 +1,102 @@
+using System.Globalization;
+using ECommerce_MVC.Data;
+using ECommerce_MVC.Models;
+using ECommerce_MVC.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// ---------- Base de données ----------
+string connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("La chaîne de connexion 'DefaultConnection' est absente.");
+builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+
+// ---------- Authentification (ASP.NET Core Identity) ----------
+builder.Services
+    .AddIdentity<ApplicationUser, IdentityRole>(options =>
+    {
+        options.User.RequireUniqueEmail = true;
+        options.Password.RequiredLength = 8;
+        options.Password.RequireNonAlphanumeric = false;
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+    })
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddErrorDescriber<FrenchIdentityErrorDescriber>()
+    .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
+
+// Un compte désactivé ou un rôle modifié est pris en compte en une minute au maximum.
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+    options.ValidationInterval = TimeSpan.FromMinutes(1));
+
+// ---------- Services métier ----------
+builder.Services.Configure<StoreSettings>(builder.Configuration.GetSection("Store"));
+builder.Services.AddScoped<ProductService>();
+builder.Services.AddScoped<ImageService>();
+builder.Services.AddScoped<ReviewService>();
+builder.Services.AddScoped<PromotionService>();
+builder.Services.AddScoped<CartService>();
+builder.Services.AddScoped<StockService>();
+builder.Services.AddScoped<OrderService>();
+builder.Services.AddScoped<PaymentService>();
+builder.Services.AddScoped<DashboardService>();
+
+// ---------- MVC ----------
+builder.Services.AddControllersWithViews(options =>
+{
+    // Vérifie le jeton antiforgery de tous les formulaires POST.
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+
+    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => "Ce champ est obligatoire.");
+    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((value, _) => $"La valeur « {value} » n'est pas valide.");
+    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(_ => "Saisissez un nombre.");
+});
+
+var app = builder.Build();
+
+// ---------- Traitement des requêtes ----------
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+app.UseStatusCodePagesWithReExecute("/Home/StatusPage/{0}");
+
+// Langue et devise du site.
+var store = app.Configuration.GetSection("Store").Get<StoreSettings>() ?? new StoreSettings();
+var culture = new CultureInfo(store.Culture);
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new(culture),
+    SupportedCultures = [culture],
+    SupportedUICultures = [culture]
+});
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+// ---------- Migrations et données initiales ----------
+using (IServiceScope scope = app.Services.CreateScope())
+{
+    await DbInitializer.InitializeAsync(scope.ServiceProvider, app.Environment.IsDevelopment());
+}
+
+app.Run();
