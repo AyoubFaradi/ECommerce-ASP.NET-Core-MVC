@@ -1,0 +1,11 @@
+@model OrderStatus
+@{
+    string cssClass = Model switch
+    {
+        OrderStatus.Pending => "tag-wait",
+        OrderStatus.Delivered => "tag-good",
+        OrderStatus.Cancelled => "tag-bad",
+        _ => "tag-info"
+    };
+}
+<span class="tag @cssClass">@Model.GetDisplayName()</span>

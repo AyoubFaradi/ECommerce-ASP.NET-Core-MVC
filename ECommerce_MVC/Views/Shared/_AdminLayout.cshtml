@@ -1,0 +1,54 @@
+@{
+    string? currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string ActiveClass(string controller) => controller == currentController ? "active" : "";
+    bool isAdmin = User.IsInRole(AppRoles.Admin);
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <partial name="_Head" />
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar offcanvas-lg offcanvas-start" id="admin-menu" tabindex="-1" aria-label="Menu d'administration">
+        <div class="inner">
+            <a class="store-logo" asp-area="" asp-controller="Home" asp-action="Index"><img src="~/favicon.svg" alt="" />@Store.Value.Name</a>
+            <nav>
+                @if (isAdmin)
+                {
+                    <a class="@ActiveClass("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer2" aria-hidden="true"></i>Tableau de bord</a>
+                }
+                <a class="@ActiveClass("Orders")" asp-area="Admin" asp-controller="Orders" asp-action="Index"><i class="bi bi-receipt" aria-hidden="true"></i>Commandes</a>
+                <a class="@ActiveClass("Products")" asp-area="Admin" asp-controller="Products" asp-action="Index"><i class="bi bi-box-seam" aria-hidden="true"></i>Produits</a>
+                <a class="@ActiveClass("Stock")" asp-area="Admin" asp-controller="Stock" asp-action="Index"><i class="bi bi-boxes" aria-hidden="true"></i>Stock</a>
+                @if (isAdmin)
+                {
+                    <a class="@ActiveClass("Categories")" asp-area="Admin" asp-controller="Categories" asp-action="Index"><i class="bi bi-grid" aria-hidden="true"></i>Catégories</a>
+                    <a class="@ActiveClass("Brands")" asp-area="Admin" asp-controller="Brands" asp-action="Index"><i class="bi bi-award" aria-hidden="true"></i>Marques</a>
+                    <a class="@ActiveClass("Suppliers")" asp-area="Admin" asp-controller="Suppliers" asp-action="Index"><i class="bi bi-truck" aria-hidden="true"></i>Fournisseurs</a>
+                    <a class="@ActiveClass("Promotions")" asp-area="Admin" asp-controller="Promotions" asp-action="Index"><i class="bi bi-percent" aria-hidden="true"></i>Promotions</a>
+                    <a class="@ActiveClass("Payments")" asp-area="Admin" asp-controller="Payments" asp-action="Index"><i class="bi bi-credit-card" aria-hidden="true"></i>Paiements</a>
+                    <a class="@ActiveClass("Reviews")" asp-area="Admin" asp-controller="Reviews" asp-action="Index"><i class="bi bi-chat-square-text" aria-hidden="true"></i>Avis</a>
+                    <a class="@ActiveClass("Users")" asp-area="Admin" asp-controller="Users" asp-action="Index"><i class="bi bi-people" aria-hidden="true"></i>Utilisateurs</a>
+                }
+            </nav>
+        </div>
+    </aside>
+    <div class="admin-content">
+        <header class="admin-topbar d-flex align-items-center gap-2 px-3 px-lg-4 py-2">
+            <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#admin-menu" aria-controls="admin-menu" aria-label="Ouvrir le menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+            <span class="text-secondary small text-truncate">@User.Identity?.Name</span>
+            <div class="ms-auto d-flex align-items-center">
+                <a class="header-link" asp-area="" asp-controller="Home" asp-action="Index"><i class="bi bi-shop" aria-hidden="true"></i><span class="text">Voir la boutique</span></a>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    <button class="header-link" title="Se déconnecter"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="text">Se déconnecter</span></button>
+                </form>
+            </div>
+        </header>
+        <main class="p-3 p-lg-4">
+            <partial name="_Messages" />
+            @RenderBody()
+        </main>
+    </div>
+    <partial name="_Scripts" />
+</body>
+</html>

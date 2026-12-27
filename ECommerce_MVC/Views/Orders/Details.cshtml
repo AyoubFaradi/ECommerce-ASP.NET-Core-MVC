@@ -1,0 +1,50 @@
+@model Order
+@{
+    ViewData["Title"] = $"Commande {Model.Number}";
+}
+<div class="page-header">
+    <div>
+        <h1>Commande @Model.Number</h1>
+        <span class="text-secondary">Passée le @Model.OrderDate.ToString("d MMMM yyyy à HH:mm")</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        @if (Model.IsWaitingForOnlinePayment)
+        {
+            <a class="btn btn-primary" asp-action="Pay" asp-route-id="@Model.OrderId">Payer (simulation)</a>
+        }
+        @if (Model.Status != OrderStatus.Cancelled)
+        {
+            <a class="btn btn-outline-primary" asp-action="Invoice" asp-route-id="@Model.OrderId"><i class="bi bi-printer" aria-hidden="true"></i> Facture</a>
+        }
+        @if (OrderService.CanCustomerCancel(Model.Status))
+        {
+            <form asp-action="Cancel" asp-route-id="@Model.OrderId" method="post" data-confirm="Annuler la commande @Model.Number ? Cette action est définitive.">
+                <button class="btn btn-outline-danger">Annuler la commande</button>
+            </form>
+        }
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="panel">
+            <h2>Articles</h2>
+            <partial name="_OrderLines" model="Model" />
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="panel mb-3"><h2>Montant</h2><partial name="_OrderTotals" model="Model" /></div>
+        <div class="panel mb-3"><h2>Suivi</h2><partial name="_OrderTracking" model="Model" /></div>
+        <div class="panel mb-3"><h2>Livraison</h2><p class="mb-0">@Model.ShippingAddress</p></div>
+        <div class="panel">
+            <h2>Paiement</h2>
+            @foreach (Payment payment in Model.Payments.OrderBy(p => p.PaymentId))
+            {
+                <div class="d-flex justify-content-between gap-2 mb-1">
+                    <span>@payment.Method.GetDisplayName()</span>
+                    <partial name="_PaymentStatus" model="payment.Status" />
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<a class="btn btn-link px-0 mt-3" asp-action="History"><i class="bi bi-arrow-left" aria-hidden="true"></i> Mes commandes</a>

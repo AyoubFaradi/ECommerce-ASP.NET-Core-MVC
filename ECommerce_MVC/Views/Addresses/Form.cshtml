@@ -1,0 +1,44 @@
+@model AddressViewModel
+@{
+    bool isNew = Model.AddressId == 0;
+    ViewData["Title"] = isNew ? "Ajouter une adresse" : "Modifier l'adresse";
+}
+<h1>@ViewData["Title"]</h1>
+<div class="col-lg-7">
+    <form asp-action="@(isNew ? "Create" : "Edit")" method="post" class="panel">
+        <input type="hidden" asp-for="AddressId" />
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Street" class="form-label"></label>
+                <input asp-for="Street" class="form-control" autocomplete="street-address" />
+                <span asp-validation-for="Street"></span>
+            </div>
+            <div class="col-sm-4">
+                <label asp-for="PostalCode" class="form-label"></label>
+                <input asp-for="PostalCode" class="form-control" autocomplete="postal-code" />
+                <span asp-validation-for="PostalCode"></span>
+            </div>
+            <div class="col-sm-8">
+                <label asp-for="City" class="form-label"></label>
+                <input asp-for="City" class="form-control" autocomplete="address-level2" />
+                <span asp-validation-for="City"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Country" class="form-label"></label>
+                <input asp-for="Country" class="form-control" autocomplete="country-name" />
+                <span asp-validation-for="Country"></span>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="IsDefault" class="form-check-input" />
+                    <label asp-for="IsDefault" class="form-check-label"></label>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button class="btn btn-primary">Enregistrer l'adresse</button>
+            <a class="btn btn-link" href="@(Url.IsLocalUrl(Model.ReturnUrl) ? Model.ReturnUrl : Url.Action("Index"))">Annuler</a>
+        </div>
+    </form>
+</div>

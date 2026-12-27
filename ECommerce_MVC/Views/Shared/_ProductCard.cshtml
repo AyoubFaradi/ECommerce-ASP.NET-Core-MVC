@@ -1,0 +1,44 @@
+@model ProductCardViewModel
+<article class="product-card">
+    <a class="picture" asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@Model.ProductId" tabindex="-1" aria-hidden="true">
+        <img src="@(Model.ImageUrl ?? "/images/placeholder.svg")" alt="" loading="lazy" />
+    </a>
+    <div class="body">
+        <span class="small text-secondary">@Model.BrandName</span>
+        <a class="name" asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@Model.ProductId">@Model.Name</a>
+        <p class="small text-secondary mb-2">@Model.ShortDescription</p>
+        <div class="d-flex flex-wrap justify-content-between gap-1">
+            @if (Model.StockQuantity == 0)
+            {
+                <span class="stock stock-out">Rupture de stock</span>
+            }
+            else if (Model.StockQuantity <= Model.LowStockThreshold)
+            {
+                <span class="stock stock-low">Plus que @Model.StockQuantity en stock</span>
+            }
+            else
+            {
+                <span class="stock stock-ok">En stock</span>
+            }
+            @if (Model.ReviewCount > 0)
+            {
+                <span class="stars"><i class="bi bi-star-fill" aria-hidden="true"></i> @Model.AverageRating.ToString("0.0") <small>(@Model.ReviewCount avis)</small></span>
+            }
+        </div>
+        <div class="bottom">
+            <span class="price">@Model.Price.ToString("C")</span>
+            @if (Model.StockQuantity > 0 && User.IsInRole(AppRoles.Customer))
+            {
+                <form asp-area="" asp-controller="Cart" asp-action="Add" method="post">
+                    <input type="hidden" name="productId" value="@Model.ProductId" />
+                    <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+                    <button class="btn btn-primary btn-sm" aria-label="Ajouter @Model.Name au panier"><i class="bi bi-cart-plus" aria-hidden="true"></i> Ajouter</button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn-outline-primary btn-sm" asp-area="" asp-controller="Products" asp-action="Details" asp-route-id="@Model.ProductId" aria-label="Voir @Model.Name">Voir</a>
+            }
+        </div>
+    </div>
+</article>

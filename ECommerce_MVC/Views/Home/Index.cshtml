@@ -1,0 +1,71 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Accueil";
+}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Des objets bien choisis pour tous les jours</h1>
+        <p class="my-3">Son, maison, sport et papeterie, réunis dans une seule boutique.</p>
+        <a class="btn btn-light btn-lg" asp-controller="Products" asp-action="Index">Voir le catalogue</a>
+    </div>
+    <div class="hero-products">
+        @foreach (ProductCardViewModel product in Model.PopularProducts)
+        {
+            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.ProductId"><img src="@(product.ImageUrl ?? "/images/placeholder.svg")" alt="@product.Name" /></a>
+        }
+    </div>
+</section>
+
+<div class="section-title"><h2>Parcourir par catégorie</h2></div>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+    @foreach (Category category in Model.Categories)
+    {
+        <div class="col">
+            <a class="category-tile" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.CategoryId">
+                <strong>@category.Name</strong><span>@category.Description</span>
+            </a>
+        </div>
+    }
+</div>
+
+<div class="section-title">
+    <h2>Les plus vendus</h2>
+    <a asp-controller="Products" asp-action="Index">Tout le catalogue</a>
+</div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    @foreach (ProductCardViewModel product in Model.PopularProducts)
+    {
+        <div class="col"><partial name="_ProductCard" model="product" /></div>
+    }
+</div>
+
+@if (Model.Promotions.Count > 0)
+{
+    <section class="promo-strip mt-5">
+        <h2>Promotions en cours</h2>
+        <div class="row g-3 mt-1">
+            @foreach (Promotion promotion in Model.Promotions)
+            {
+                <div class="col-md-6">
+                    <span class="promo-code">@promotion.Code</span>
+                    <span class="ms-2">
+                        <strong>-@(promotion.DiscountType == DiscountType.Percentage ? $"{promotion.DiscountValue:0.##} %" : promotion.DiscountValue.ToString("C"))</strong>
+                        jusqu'au @promotion.EndDate.ToString("d MMMM yyyy")
+                    </span>
+                </div>
+            }
+        </div>
+        <p class="mb-0 mt-3">Saisissez le code dans votre panier avant de passer commande.</p>
+    </section>
+}
+
+<div class="section-title">
+    <h2>Nouveautés</h2>
+    <a asp-controller="Products" asp-action="Index" asp-route-sort="newest">Toutes les nouveautés</a>
+</div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    @foreach (ProductCardViewModel product in Model.NewProducts)
+    {
+        <div class="col"><partial name="_ProductCard" model="product" /></div>
+    }
+</div>

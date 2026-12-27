@@ -1,0 +1,17 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Catégories";
+}
+<h1>Catégories</h1>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mt-1">
+    @foreach (Category category in Model)
+    {
+        <div class="col">
+            <a class="category-tile" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.CategoryId">
+                <strong>@category.Name</strong>
+                <span>@category.Description</span>
+                <span class="d-block mt-2">@category.Products.Count produit(s)</span>
+            </a>
+        </div>
+    }
+</div>

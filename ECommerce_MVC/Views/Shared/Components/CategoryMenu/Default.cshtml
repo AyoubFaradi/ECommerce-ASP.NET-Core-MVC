@@ -1,0 +1,8 @@
+@model List<Category>
+<nav class="category-nav" aria-label="Catégories">
+    <a asp-area="" asp-controller="Products" asp-action="Index">Tous les produits</a>
+    @foreach (Category category in Model)
+    {
+        <a asp-area="" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.CategoryId">@category.Name</a>
+    }
+</nav>

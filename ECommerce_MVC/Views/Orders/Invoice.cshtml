@@ -1,0 +1,22 @@
+@model Order
+@{
+    ViewData["Title"] = $"Facture {Model.Number}";
+}
+<div class="col-lg-9 mx-auto">
+    <div class="d-flex justify-content-between mb-3 d-print-none">
+        <a class="btn btn-link px-0" asp-action="Details" asp-route-id="@Model.OrderId"><i class="bi bi-arrow-left" aria-hidden="true"></i> Retour à la commande</a>
+        <button class="btn btn-primary" type="button" data-print><i class="bi bi-printer" aria-hidden="true"></i> Imprimer ou enregistrer en PDF</button>
+    </div>
+    <div class="panel p-md-5">
+        <div class="d-flex flex-wrap justify-content-between gap-3 mb-4">
+            <div><strong class="fs-3">@Store.Value.Name</strong><br /><span class="text-secondary">Boutique fictive, projet académique</span></div>
+            <div class="text-md-end"><strong>Facture @Model.Number</strong><br />@Model.OrderDate.ToString("d MMMM yyyy")</div>
+        </div>
+        <div class="mb-4">
+            <strong>@Model.User.FullName</strong><br />@Model.User.Email<br />@Model.ShippingAddress
+        </div>
+        <partial name="_OrderLines" model="Model" />
+        <div class="row mt-3"><div class="col-md-6 ms-auto"><partial name="_OrderTotals" model="Model" /></div></div>
+        <p class="small text-secondary mt-4 mb-0">Document de démonstration, sans valeur comptable.</p>
+    </div>
+</div>

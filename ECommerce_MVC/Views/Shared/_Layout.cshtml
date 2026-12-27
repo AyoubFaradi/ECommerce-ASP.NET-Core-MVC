@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <partial name="_Head" />
+</head>
+<body>
+    <div class="demo-bar d-print-none">
+        <div class="container py-1">Boutique fictive, projet académique. Livraison offerte dès @Store.Value.FreeShippingThreshold.ToString("C0") d'achat.</div>
+    </div>
+    <header class="store-header d-print-none">
+        <div class="container d-flex flex-wrap align-items-center gap-2 gap-md-3 py-3">
+            <a class="store-logo" asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="~/favicon.svg" alt="" />@Store.Value.Name
+            </a>
+            <form class="store-search" asp-area="" asp-controller="Products" asp-action="Index" method="get" role="search">
+                <div class="input-group">
+                    <input class="form-control" type="search" name="search" value="@Context.Request.Query["search"]" placeholder="Rechercher un produit ou une marque" aria-label="Rechercher un produit" />
+                    <button class="btn btn-primary" aria-label="Lancer la recherche"><i class="bi bi-search" aria-hidden="true"></i></button>
+                </div>
+            </form>
+            <div class="d-flex align-items-center ms-auto">
+                @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Manager))
+                {
+                    <a class="header-link" asp-area="Admin" asp-controller="@(User.IsInRole(AppRoles.Admin) ? "Dashboard" : "Orders")" asp-action="Index" title="Administration">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i><span class="text">Administration</span>
+                    </a>
+                }
+                @if (User.IsInRole(AppRoles.Customer))
+                {
+                    <a class="header-link" asp-area="" asp-controller="Favorites" asp-action="Index" aria-label="Mes favoris"><i class="bi bi-heart" aria-hidden="true"></i></a>
+                    @await Component.InvokeAsync("CartBadge")
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="dropdown">
+                        <button class="header-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mon compte">
+                            <i class="bi bi-person" aria-hidden="true"></i><span class="text">Compte</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text small text-secondary">@User.Identity.Name</span></li>
+                            <li><a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Profile">Mon profil</a></li>
+                            @if (User.IsInRole(AppRoles.Customer))
+                            {
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Orders" asp-action="History">Mes commandes</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Addresses" asp-action="Index">Mes adresses</a></li>
+                            }
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                                    <button class="dropdown-item">Se déconnecter</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a class="header-link" asp-area="" asp-controller="Account" asp-action="Login"><i class="bi bi-person" aria-hidden="true"></i>Se connecter</a>
+                }
+            </div>
+        </div>
+        <div class="container">
+            @await Component.InvokeAsync("CategoryMenu")
+        </div>
+    </header>
+
+    <main class="container py-4">
+        <partial name="_Messages" />
+        @RenderBody()
+    </main>
+
+    <footer class="store-footer d-print-none">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h2>@Store.Value.Name</h2>
+                    <p class="mb-0">Des objets utiles pour la maison, le bureau et les loisirs. Cette boutique est une démonstration : aucun article n'est réellement vendu.</p>
+                </div>
+                <div class="col-6 col-md-3 offset-md-1">
+                    <h2>Boutique</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a asp-area="" asp-controller="Products" asp-action="Index">Tous les produits</a></li>
+                        <li><a asp-area="" asp-controller="Categories" asp-action="Index">Catégories</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2>Informations</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a asp-area="" asp-controller="Home" asp-action="About">À propos</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <partial name="_Scripts" />
+</body>
+</html>

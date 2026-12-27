@@ -1,0 +1,10 @@
+@model CartViewModel
+<dl class="totals">
+    <div><dt>Sous-total</dt><dd>@Model.Subtotal.ToString("C")</dd></div>
+    @if (Model.Discount > 0)
+    {
+        <div><dt>Remise @Model.Promotion?.Code</dt><dd>-@Model.Discount.ToString("C")</dd></div>
+    }
+    <div><dt>Livraison</dt><dd>@(Model.ShippingCost == 0 ? "Offerte" : Model.ShippingCost.ToString("C"))</dd></div>
+    <div class="grand"><dt>Total</dt><dd>@Model.Total.ToString("C")</dd></div>
+</dl>

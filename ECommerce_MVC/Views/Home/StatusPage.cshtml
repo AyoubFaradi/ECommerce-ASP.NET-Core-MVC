@@ -1,0 +1,12 @@
+@model int
+@{
+    ViewData["Title"] = Model == 404 ? "Page introuvable" : "Erreur";
+}
+<div class="empty-state">
+    <i class="bi @(Model == 404 ? "bi-compass" : "bi-exclamation-triangle")" aria-hidden="true"></i>
+    <h1>@(Model == 404 ? "Page introuvable" : "Cette action n'a pas abouti")</h1>
+    <p>@(Model == 404
+        ? "Cette page n'existe pas, ou le produit n'est plus en vente."
+        : "Revenez à la page précédente et réessayez. Si le problème continue, reconnectez-vous.")</p>
+    <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Retour à l'accueil</a>
+</div>

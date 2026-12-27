@@ -1,0 +1,7 @@
+@model double
+<span class="stars" role="img" aria-label="Note : @Model.ToString("0.#") sur 5">
+    @for (int star = 1; star <= 5; star++)
+    {
+        <i class="bi @(Model >= star ? "bi-star-fill" : Model >= star - 0.5 ? "bi-star-half" : "bi-star")" aria-hidden="true"></i>
+    }
+</span>

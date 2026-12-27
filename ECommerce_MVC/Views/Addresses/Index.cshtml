@@ -1,0 +1,37 @@
+@model List<Address>
+@{
+    ViewData["Title"] = "Mes adresses";
+}
+<div class="page-header">
+    <h1>Mes adresses</h1>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Ajouter une adresse</a>
+</div>
+<partial name="_AccountNav" />
+@if (Model.Count == 0)
+{
+    <div class="panel empty-state">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+        <h2>Aucune adresse</h2>
+        <p>Ajoutez une adresse pour pouvoir passer commande.</p>
+    </div>
+}
+<div class="row row-cols-1 row-cols-md-2 g-3">
+    @foreach (Address address in Model)
+    {
+        <div class="col">
+            <div class="panel h-100">
+                @if (address.IsDefault)
+                {
+                    <span class="tag tag-good mb-2">Par défaut</span>
+                }
+                <p>@address.Street<br />@address.PostalCode @address.City<br />@address.Country</p>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@address.AddressId">Modifier</a>
+                    <form asp-action="Delete" asp-route-id="@address.AddressId" method="post" data-confirm="Supprimer cette adresse ? Vos anciennes commandes la conservent.">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

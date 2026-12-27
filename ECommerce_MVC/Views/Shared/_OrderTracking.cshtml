@@ -1,0 +1,10 @@
+@model Order
+<ol class="list-unstyled mb-0">
+    @foreach (OrderStatusHistory change in Model.StatusHistory.OrderBy(h => h.ChangedAt))
+    {
+        <li class="d-flex flex-wrap justify-content-between gap-2 py-1">
+            <partial name="_OrderStatus" model="change.Status" />
+            <span class="small text-secondary">@change.ChangedAt.ToString("g")</span>
+        </li>
+    }
+</ol>

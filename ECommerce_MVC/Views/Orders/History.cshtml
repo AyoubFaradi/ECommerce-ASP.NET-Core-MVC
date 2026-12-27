@@ -1,0 +1,41 @@
+@model PagedList<Order>
+@{
+    ViewData["Title"] = "Mes commandes";
+}
+<h1>Mes commandes</h1>
+<partial name="_AccountNav" />
+@if (Model.Items.Count == 0)
+{
+    <div class="panel empty-state">
+        <i class="bi bi-receipt" aria-hidden="true"></i>
+        <h2>Aucune commande</h2>
+        <p>Vos commandes apparaîtront ici avec leur suivi.</p>
+        <a class="btn btn-primary" asp-controller="Products" asp-action="Index">Voir le catalogue</a>
+    </div>
+    return;
+}
+<div class="panel table-responsive">
+    <table class="table">
+        <thead><tr><th>Commande</th><th>Date</th><th>Statut</th><th class="num">Articles</th><th class="num">Total</th><th></th></tr></thead>
+        <tbody>
+            @foreach (Order order in Model.Items)
+            {
+                <tr>
+                    <td class="fw-semibold">@order.Number</td>
+                    <td>@order.OrderDate.ToString("d")</td>
+                    <td><partial name="_OrderStatus" model="order.Status" /></td>
+                    <td class="num">@order.Items.Sum(i => i.Quantity)</td>
+                    <td class="num">@order.Total.ToString("C")</td>
+                    <td class="actions">
+                        @if (order.IsWaitingForOnlinePayment)
+                        {
+                            <a class="btn btn-sm btn-primary" asp-action="Pay" asp-route-id="@order.OrderId">Payer</a>
+                        }
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@order.OrderId">Détails</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<partial name="_Pagination" model="Model" />

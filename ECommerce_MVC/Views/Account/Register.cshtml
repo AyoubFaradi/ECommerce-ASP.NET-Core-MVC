@@ -1,0 +1,42 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Créer un compte";
+}
+<div class="col-md-8 col-lg-6 mx-auto">
+    <div class="panel p-md-4">
+        <h1>Créer un compte</h1>
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" autocomplete="given-name" />
+                    <span asp-validation-for="FirstName"></span>
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" autocomplete="family-name" />
+                    <span asp-validation-for="LastName"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" aria-describedby="password-help" />
+                    <div id="password-help" class="form-text">8 caractères minimum, avec une majuscule, une minuscule et un chiffre.</div>
+                    <span asp-validation-for="Password"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword"></span>
+                </div>
+            </div>
+            <button class="btn btn-primary w-100 mt-4">Créer mon compte</button>
+        </form>
+        <p class="text-center mt-3 mb-0">Déjà inscrit ? <a asp-action="Login">Se connecter</a></p>
+    </div>
+</div>

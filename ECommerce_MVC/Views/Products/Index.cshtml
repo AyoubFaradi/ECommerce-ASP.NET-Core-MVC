@@ -1,0 +1,89 @@
+@using System.Globalization
+@model ProductListViewModel
+@{
+    ProductFilterViewModel filter = Model.Filter;
+    string title = Model.Categories.FirstOrDefault(c => c.CategoryId == filter.CategoryId)?.Name ?? "Tous les produits";
+    ViewData["Title"] = title;
+}
+<h1>@title</h1>
+<p class="text-secondary">
+    @Model.Products.TotalCount produit(s)@(string.IsNullOrWhiteSpace(filter.Search) ? "" : $" pour « {filter.Search} »")
+</p>
+
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <form method="get" class="panel">
+            <h2>Filtrer</h2>
+            <div class="mb-3">
+                <label class="form-label" for="search">Recherche</label>
+                <input class="form-control" id="search" name="search" value="@filter.Search" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="categoryId">Catégorie</label>
+                <select class="form-select" id="categoryId" name="categoryId">
+                    <option value="">Toutes</option>
+                    @foreach (Category category in Model.Categories)
+                    {
+                        <option value="@category.CategoryId" selected="@(category.CategoryId == filter.CategoryId)">@category.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="brandId">Marque</label>
+                <select class="form-select" id="brandId" name="brandId">
+                    <option value="">Toutes</option>
+                    @foreach (Brand brand in Model.Brands)
+                    {
+                        <option value="@brand.BrandId" selected="@(brand.BrandId == filter.BrandId)">@brand.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-6">
+                    <label class="form-label" for="minPrice">Prix min.</label>
+                    <input class="form-control" type="number" min="0" step="0.01" id="minPrice" name="minPrice" value="@filter.MinPrice?.ToString(CultureInfo.InvariantCulture)" />
+                </div>
+                <div class="col-6">
+                    <label class="form-label" for="maxPrice">Prix max.</label>
+                    <input class="form-control" type="number" min="0" step="0.01" id="maxPrice" name="maxPrice" value="@filter.MaxPrice?.ToString(CultureInfo.InvariantCulture)" />
+                </div>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="inStockOnly" name="inStockOnly" value="true" checked="@filter.InStockOnly" />
+                <label class="form-check-label" for="inStockOnly">En stock uniquement</label>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="sort">Trier par</label>
+                <select class="form-select" id="sort" name="sort">
+                    <option value="newest">Nouveautés</option>
+                    <option value="price_asc" selected="@(filter.Sort == "price_asc")">Prix croissant</option>
+                    <option value="price_desc" selected="@(filter.Sort == "price_desc")">Prix décroissant</option>
+                    <option value="name" selected="@(filter.Sort == "name")">Nom</option>
+                </select>
+            </div>
+            <button class="btn btn-primary w-100">Appliquer</button>
+            <a class="btn btn-link w-100 mt-1" asp-action="Index">Effacer les filtres</a>
+        </form>
+    </aside>
+    <section class="col-lg-9" aria-label="Produits">
+        @if (Model.Products.Items.Count == 0)
+        {
+            <div class="panel empty-state">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <h2>Aucun produit trouvé</h2>
+                <p>Essayez un autre mot ou retirez un filtre.</p>
+                <a class="btn btn-primary" asp-action="Index">Voir tous les produits</a>
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+                @foreach (ProductCardViewModel product in Model.Products.Items)
+                {
+                    <div class="col"><partial name="_ProductCard" model="product" /></div>
+                }
+            </div>
+            <partial name="_Pagination" model="Model.Products" />
+        }
+    </section>
+</div>

@@ -1,0 +1,136 @@
+@model ProductDetailsViewModel
+@{
+    Product product = Model.Product;
+    ViewData["Title"] = product.Name;
+    bool isCustomer = User.IsInRole(AppRoles.Customer);
+    string currentUrl = Context.Request.Path;
+}
+<nav aria-label="Fil d'Ariane">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Produits</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index" asp-route-categoryId="@product.CategoryId">@product.Category.Name</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@product.Name</li>
+    </ol>
+</nav>
+
+<div class="row g-4 g-lg-5">
+    <div class="col-md-6"><img class="product-photo" src="@(product.ImageUrl ?? "/images/placeholder.svg")" alt="@product.Name" /></div>
+    <div class="col-md-6">
+        <a class="text-secondary" asp-action="Index" asp-route-brandId="@product.BrandId">@product.Brand.Name</a>
+        <h1 class="mt-1">@product.Name</h1>
+        @if (Model.Reviews.Count > 0)
+        {
+            <p><partial name="_Stars" model="Model.AverageRating" /> <a href="#avis">@Model.Reviews.Count avis</a></p>
+        }
+        <p class="price fs-2 mb-2">@product.Price.ToString("C")</p>
+        @if (product.StockQuantity == 0)
+        {
+            <p class="stock stock-out">Rupture de stock</p>
+        }
+        else
+        {
+            <p class="stock @(product.StockQuantity <= product.LowStockThreshold ? "stock-low" : "stock-ok")">@product.StockQuantity en stock</p>
+        }
+        <p>@product.Description</p>
+
+        @if (isCustomer)
+        {
+            <div class="d-flex flex-wrap align-items-end gap-2 mt-4">
+                @if (product.StockQuantity > 0)
+                {
+                    <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex align-items-end gap-2">
+                        <input type="hidden" name="productId" value="@product.ProductId" />
+                        <div>
+                            <label class="form-label" for="quantity">Quantité</label>
+                            <input class="form-control" style="width:6rem" type="number" id="quantity" name="quantity" value="1" min="1" max="@product.StockQuantity" required />
+                        </div>
+                        <button class="btn btn-primary"><i class="bi bi-cart-plus" aria-hidden="true"></i> Ajouter au panier</button>
+                    </form>
+                }
+                <form asp-controller="Favorites" asp-action="@(Model.IsFavorite ? "Remove" : "Add")" method="post">
+                    <input type="hidden" name="productId" value="@product.ProductId" />
+                    <input type="hidden" name="returnUrl" value="@currentUrl" />
+                    <button class="btn btn-outline-primary">
+                        <i class="bi @(Model.IsFavorite ? "bi-heart-fill" : "bi-heart")" aria-hidden="true"></i>
+                        @(Model.IsFavorite ? "Retirer des favoris" : "Ajouter aux favoris")
+                    </button>
+                </form>
+            </div>
+        }
+        else if (User.Identity?.IsAuthenticated != true)
+        {
+            <a class="btn btn-primary mt-3" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@currentUrl">Se connecter pour commander</a>
+        }
+    </div>
+</div>
+
+<section id="avis" class="mt-5">
+    <h2>Avis des clients</h2>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            @if (Model.Reviews.Count == 0)
+            {
+                <p class="text-secondary">Aucun avis pour le moment.</p>
+            }
+            @foreach (Review review in Model.Reviews)
+            {
+                <article class="panel mb-3">
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
+                        <strong>@review.User.FirstName</strong>
+                        <span class="small text-secondary">@review.CreatedAt.ToString("d MMMM yyyy")</span>
+                    </div>
+                    <partial name="_Stars" model="(double)review.Rating" />
+                    @if (!string.IsNullOrEmpty(review.Comment))
+                    {
+                        <p class="mb-0 mt-2">@review.Comment</p>
+                    }
+                </article>
+            }
+        </div>
+        @if (isCustomer)
+        {
+            <div class="col-lg-5">
+                <div class="panel">
+                    <h2>Votre avis</h2>
+                    @if (Model.CanReview)
+                    {
+                        <form asp-action="AddReview" method="post">
+                            <input type="hidden" asp-for="ReviewForm.ProductId" />
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="ReviewForm.Rating"></label>
+                                <select class="form-select" asp-for="ReviewForm.Rating">
+                                    <option value="">Choisir une note</option>
+                                    <option value="5">5 - Excellent</option>
+                                    <option value="4">4 - Très bien</option>
+                                    <option value="3">3 - Correct</option>
+                                    <option value="2">2 - Décevant</option>
+                                    <option value="1">1 - Mauvais</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" asp-for="ReviewForm.Comment"></label>
+                                <textarea class="form-control" rows="3" asp-for="ReviewForm.Comment"></textarea>
+                            </div>
+                            <button class="btn btn-primary">Publier l'avis</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <p class="mb-0 text-secondary">Vous pourrez donner votre avis une fois ce produit commandé et livré.</p>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@if (Model.SimilarProducts.Count > 0)
+{
+    <div class="section-title"><h2>Dans la même catégorie</h2></div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        @foreach (ProductCardViewModel similar in Model.SimilarProducts)
+        {
+            <div class="col"><partial name="_ProductCard" model="similar" /></div>
+        }
+    </div>
+}

@@ -1,0 +1,19 @@
+@model Order
+@{
+    ViewData["Title"] = "Paiement simulé";
+}
+<div class="col-lg-6 mx-auto">
+    <h1>Paiement simulé</h1>
+    <div class="alert alert-warning">
+        <strong>Ceci n'est pas un vrai paiement.</strong> Aucune banque n'est contactée et aucune carte n'est demandée. Choisissez le résultat à simuler.
+    </div>
+    <div class="panel">
+        <p>Commande @Model.Number</p>
+        <p class="price fs-2">@Model.Total.ToString("C")</p>
+        <form asp-action="Pay" asp-route-id="@Model.OrderId" method="post" class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary" name="isAccepted" value="true">Simuler un paiement accepté</button>
+            <button class="btn btn-outline-danger" name="isAccepted" value="false">Simuler un refus</button>
+        </form>
+    </div>
+    <a class="btn btn-link px-0 mt-2" asp-action="Details" asp-route-id="@Model.OrderId">Payer plus tard</a>
+</div>

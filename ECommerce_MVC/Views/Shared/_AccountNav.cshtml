@@ -1,0 +1,12 @@
+@{
+    string page = $"{ViewContext.RouteData.Values["controller"]}";
+}
+<nav class="account-nav" aria-label="Mon compte">
+    <a class="@(page == "Account" ? "active" : "")" asp-controller="Account" asp-action="Profile">Profil</a>
+    @if (User.IsInRole(AppRoles.Customer))
+    {
+        <a class="@(page == "Orders" ? "active" : "")" asp-controller="Orders" asp-action="History">Commandes</a>
+        <a class="@(page == "Addresses" ? "active" : "")" asp-controller="Addresses" asp-action="Index">Adresses</a>
+        <a class="@(page == "Favorites" ? "active" : "")" asp-controller="Favorites" asp-action="Index">Favoris</a>
+    }
+</nav>

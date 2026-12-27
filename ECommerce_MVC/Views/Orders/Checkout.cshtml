@@ -1,0 +1,59 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Validation de la commande";
+}
+<h1>Validation de la commande</h1>
+<form asp-action="Create" method="post">
+    <input type="hidden" name="DisplayedTotal" value="@Model.Cart.Total" />
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="panel mb-4">
+                <h2>Adresse de livraison</h2>
+                @foreach (Address address in Model.Addresses)
+                {
+                    <label class="choice mb-2">
+                        <input class="form-check-input me-2" type="radio" name="AddressId" value="@address.AddressId" checked="@(address.AddressId == Model.AddressId)" required />
+                        @address.FullAddress
+                    </label>
+                }
+                @if (Model.Addresses.Count == 0)
+                {
+                    <p>Ajoutez une adresse pour continuer.</p>
+                }
+                <span asp-validation-for="AddressId"></span>
+                <a class="btn btn-outline-primary btn-sm mt-2" asp-controller="Addresses" asp-action="Create" asp-route-returnUrl="@Url.Action("Checkout")"><i class="bi bi-plus-lg" aria-hidden="true"></i> Nouvelle adresse</a>
+            </section>
+            <section class="panel">
+                <h2>Mode de paiement</h2>
+                <label class="choice mb-2">
+                    <input class="form-check-input me-2" type="radio" name="PaymentMethod" value="@PaymentMethod.CashOnDelivery" checked="@(Model.PaymentMethod == PaymentMethod.CashOnDelivery)" />
+                    <strong>Paiement à la livraison</strong><br />
+                    <span class="small text-secondary">Vous réglez la commande à sa réception.</span>
+                </label>
+                <label class="choice">
+                    <input class="form-check-input me-2" type="radio" name="PaymentMethod" value="@PaymentMethod.OnlineSimulated" checked="@(Model.PaymentMethod == PaymentMethod.OnlineSimulated)" />
+                    <strong>Paiement en ligne (simulation)</strong><br />
+                    <span class="small text-secondary">Démonstration : aucune carte n'est demandée et aucun argent n'est débité.</span>
+                </label>
+            </section>
+        </div>
+        <div class="col-lg-5">
+            <section class="panel">
+                <h2>Votre commande</h2>
+                <ul class="list-unstyled">
+                    @foreach (CartLineViewModel line in Model.Cart.Lines)
+                    {
+                        <li class="d-flex align-items-center gap-2 mb-2">
+                            <img class="thumb" src="@(line.ImageUrl ?? "/images/placeholder.svg")" alt="" />
+                            <span class="flex-grow-1">@line.ProductName <span class="text-secondary">× @line.Quantity</span></span>
+                            <span class="num">@line.LineTotal.ToString("C")</span>
+                        </li>
+                    }
+                </ul>
+                <partial name="_CartTotals" model="Model.Cart" />
+                <button class="btn btn-primary btn-lg w-100 mt-3" disabled="@(Model.Addresses.Count == 0)">Confirmer la commande</button>
+                <a class="btn btn-link w-100" asp-controller="Cart" asp-action="Index">Modifier le panier</a>
+            </section>
+        </div>
+    </div>
+</form>

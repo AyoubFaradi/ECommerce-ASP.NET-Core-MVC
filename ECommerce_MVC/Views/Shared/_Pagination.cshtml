@@ -1,0 +1,34 @@
+@model PaginationInfo
+@functions {
+    // Construit l'adresse d'une page en conservant la recherche et les filtres en cours.
+    private string PageUrl(int pageNumber)
+    {
+        var parameters = Context.Request.Query
+            .Where(parameter => parameter.Key != "pageNumber")
+            .SelectMany(parameter => parameter.Value, (parameter, value) => KeyValuePair.Create(parameter.Key, value))
+            .Append(KeyValuePair.Create("pageNumber", (string?)pageNumber.ToString()));
+
+        return Context.Request.PathBase + Context.Request.Path + QueryString.Create(parameters);
+    }
+}
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Pagination" class="mt-4 d-print-none">
+        <ul class="pagination justify-content-center">
+            @if (Model.PageNumber > 1)
+            {
+                <li class="page-item"><a class="page-link" href="@PageUrl(Model.PageNumber - 1)" rel="prev">Précédent</a></li>
+            }
+            @for (int number = Math.Max(1, Model.PageNumber - 2); number <= Math.Min(Model.TotalPages, Model.PageNumber + 2); number++)
+            {
+                <li class="page-item @(number == Model.PageNumber ? "active" : "")">
+                    <a class="page-link" href="@PageUrl(number)" aria-current="@(number == Model.PageNumber ? "page" : null)">@number</a>
+                </li>
+            }
+            @if (Model.PageNumber < Model.TotalPages)
+            {
+                <li class="page-item"><a class="page-link" href="@PageUrl(Model.PageNumber + 1)" rel="next">Suivant</a></li>
+            }
+        </ul>
+    </nav>
+}

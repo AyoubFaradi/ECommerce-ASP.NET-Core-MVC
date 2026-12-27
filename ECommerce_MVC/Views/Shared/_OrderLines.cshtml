@@ -1,0 +1,22 @@
+@model Order
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr><th>Produit</th><th class="num">Prix unitaire</th><th class="num">Quantité</th><th class="num">Total</th></tr>
+        </thead>
+        <tbody>
+            @foreach (OrderItem item in Model.Items)
+            {
+                <tr>
+                    <td>
+                        <img class="thumb me-2 d-print-none" src="@(item.Product.ImageUrl ?? "/images/placeholder.svg")" alt="" />
+                        @item.ProductName
+                    </td>
+                    <td class="num">@item.UnitPrice.ToString("C")</td>
+                    <td class="num">@item.Quantity</td>
+                    <td class="num">@item.LineTotal.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

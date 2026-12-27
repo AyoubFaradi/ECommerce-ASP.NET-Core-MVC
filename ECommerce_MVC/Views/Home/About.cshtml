@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "À propos";
+}
+<div class="col-lg-8">
+    <h1>À propos de @Store.Value.Name</h1>
+    <p class="fs-5">@Store.Value.Name est une boutique en ligne fictive, réalisée dans le cadre d'un projet de formation .NET.</p>
+    <p>Elle présente le parcours complet d'un achat : consulter le catalogue, remplir un panier, passer commande et suivre la livraison. Une administration permet de gérer les produits, le stock, les commandes et les clients.</p>
+    <p>Aucun produit n'est réellement vendu. Le paiement en ligne est une simulation et aucune donnée bancaire n'est demandée.</p>
+    <a class="btn btn-primary" asp-controller="Products" asp-action="Index">Voir le catalogue</a>
+</div>

@@ -1,0 +1,11 @@
+@model PaymentStatus
+@{
+    string cssClass = Model switch
+    {
+        PaymentStatus.Pending => "tag-wait",
+        PaymentStatus.Paid => "tag-good",
+        PaymentStatus.Failed => "tag-bad",
+        _ => "tag-neutral"
+    };
+}
+<span class="tag @cssClass">@Model.GetDisplayName()</span>

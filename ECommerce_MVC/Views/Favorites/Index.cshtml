@@ -1,0 +1,31 @@
+@model List<ProductCardViewModel>
+@{
+    ViewData["Title"] = "Mes favoris";
+}
+<h1>Mes favoris</h1>
+<partial name="_AccountNav" />
+@if (Model.Count == 0)
+{
+    <div class="panel empty-state">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+        <h2>Aucun favori</h2>
+        <p>Ajoutez un produit à vos favoris depuis sa fiche pour le retrouver ici.</p>
+        <a class="btn btn-primary" asp-controller="Products" asp-action="Index">Voir le catalogue</a>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        @foreach (ProductCardViewModel product in Model)
+        {
+            <div class="col">
+                <partial name="_ProductCard" model="product" />
+                <form asp-action="Remove" method="post" class="text-center">
+                    <input type="hidden" name="productId" value="@product.ProductId" />
+                    <input type="hidden" name="returnUrl" value="@Url.Action("Index")" />
+                    <button class="btn btn-link btn-sm" aria-label="Retirer @product.Name des favoris">Retirer des favoris</button>
+                </form>
+            </div>
+        }
+    </div>
+}
