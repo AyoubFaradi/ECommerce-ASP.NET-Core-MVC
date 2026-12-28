@@ -2,6 +2,7 @@ using System.Globalization;
 using Cartly_MVC.Data;
 using Cartly_MVC.Middlewares;
 using Cartly_MVC.Models;
+using Cartly_MVC.Repositories;
 using Cartly_MVC.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -37,6 +38,9 @@ builder.Services.ConfigureApplicationCookie(options =>
 // Un compte désactivé ou un rôle modifié est pris en compte en une minute au maximum.
 builder.Services.Configure<SecurityStampValidatorOptions>(options =>
     options.ValidationInterval = TimeSpan.FromMinutes(1));
+
+// ---------- Accès aux données ----------
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 // ---------- Services métier ----------
 builder.Services.Configure<StoreSettings>(builder.Configuration.GetSection("Store"));

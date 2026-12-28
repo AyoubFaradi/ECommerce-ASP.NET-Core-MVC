@@ -1,113 +1,39 @@
 using Cartly_MVC.Data;
 using Cartly_MVC.Models;
+using Cartly_MVC.Repositories;
 using Cartly_MVC.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cartly_MVC.Services;
 
+// Règles métier des produits. Les requêtes sur la table Products sont dans ProductRepository.
 public class ProductService
 {
     private const int CatalogPageSize = 9;
 
+    private readonly IProductRepository _products;
     private readonly ApplicationDbContext _context;
     private readonly ImageService _imageService;
 
-    public ProductService(ApplicationDbContext context, ImageService imageService)
+    public ProductService(IProductRepository products, ApplicationDbContext context, ImageService imageService)
     {
+        _products = products;
         _context = context;
         _imageService = imageService;
     }
 
     // ---------- Boutique ----------
 
-    // Produits visibles par les clients : produit actif dans une catégorie active.
-    private IQueryable<Product> VisibleProducts =>
-        _context.Products.AsNoTracking().Where(p => p.IsActive && p.Category.IsActive);
+    public Task<List<ProductCardViewModel>> GetPopularAsync(int count) => _products.GetPopularAsync(count);
 
-    // Sélectionne seulement les colonnes nécessaires à une carte produit.
-    private static IQueryable<ProductCardViewModel> ToCards(IQueryable<Product> products)
-    {
-        return products.Select(p => new ProductCardViewModel
-        {
-            ProductId = p.ProductId,
-            Name = p.Name,
-            ShortDescription = p.ShortDescription,
-            BrandName = p.Brand.Name,
-            ImageUrl = p.ImageUrl,
-            Price = p.Price,
-            StockQuantity = p.StockQuantity,
-            LowStockThreshold = p.LowStockThreshold,
-            AverageRating = p.Reviews.Average(r => (double?)r.Rating) ?? 0,
-            ReviewCount = p.Reviews.Count
-        });
-    }
-
-    // Les plus vendus, hors commandes annulées.
-    public async Task<List<ProductCardViewModel>> GetPopularAsync(int count)
-    {
-        IQueryable<Product> products = VisibleProducts
-            .Where(p => p.StockQuantity > 0)
-            .OrderByDescending(p => p.OrderItems
-                .Where(i => i.Order.Status != OrderStatus.Cancelled)
-                .Sum(i => i.Quantity))
-            .ThenBy(p => p.Name)
-            .Take(count);
-
-        return await ToCards(products).ToListAsync();
-    }
-
-    public async Task<List<ProductCardViewModel>> GetNewestAsync(int count)
-    {
-        IQueryable<Product> products = VisibleProducts
-            .OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.ProductId)
-            .Take(count);
-
-        return await ToCards(products).ToListAsync();
-    }
+    public Task<List<ProductCardViewModel>> GetNewestAsync(int count) => _products.GetNewestAsync(count);
 
     public async Task<ProductListViewModel> SearchAsync(ProductFilterViewModel filter)
     {
-        IQueryable<Product> products = VisibleProducts;
-
-        if (!string.IsNullOrWhiteSpace(filter.Search))
-        {
-            string search = filter.Search.Trim();
-            products = products.Where(p =>
-                p.Name.Contains(search) || p.ShortDescription.Contains(search) || p.Brand.Name.Contains(search));
-        }
-        if (filter.CategoryId.HasValue)
-        {
-            products = products.Where(p => p.CategoryId == filter.CategoryId);
-        }
-        if (filter.BrandId.HasValue)
-        {
-            products = products.Where(p => p.BrandId == filter.BrandId);
-        }
-        if (filter.MinPrice.HasValue)
-        {
-            products = products.Where(p => p.Price >= filter.MinPrice);
-        }
-        if (filter.MaxPrice.HasValue)
-        {
-            products = products.Where(p => p.Price <= filter.MaxPrice);
-        }
-        if (filter.InStockOnly)
-        {
-            products = products.Where(p => p.StockQuantity > 0);
-        }
-
-        products = filter.Sort switch
-        {
-            "price_asc" => products.OrderBy(p => p.Price).ThenBy(p => p.ProductId),
-            "price_desc" => products.OrderByDescending(p => p.Price).ThenBy(p => p.ProductId),
-            "name" => products.OrderBy(p => p.Name).ThenBy(p => p.ProductId),
-            _ => products.OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.ProductId)
-        };
-
         return new ProductListViewModel
         {
             Filter = filter,
-            Products = await PagedList<ProductCardViewModel>.CreateAsync(ToCards(products), filter.PageNumber, CatalogPageSize),
+            Products = await _products.SearchAsync(filter, CatalogPageSize),
             Categories = await GetActiveCategoriesAsync(),
             Brands = await _context.Brands.AsNoTracking().OrderBy(b => b.Name).ToListAsync()
         };
@@ -121,10 +47,7 @@ public class ProductService
 
     public async Task<ProductDetailsViewModel?> GetDetailsAsync(int productId, string? userId)
     {
-        Product? product = await VisibleProducts
-            .Include(p => p.Category)
-            .Include(p => p.Brand)
-            .FirstOrDefaultAsync(p => p.ProductId == productId);
+        Product? product = await _products.FindVisibleAsync(productId);
         if (product == null)
         {
             return null;
@@ -136,11 +59,6 @@ public class ProductService
             .OrderByDescending(r => r.CreatedAt)
             .ToListAsync();
 
-        IQueryable<Product> similarProducts = VisibleProducts
-            .Where(p => p.CategoryId == product.CategoryId && p.ProductId != productId)
-            .OrderBy(p => p.Name)
-            .Take(4);
-
         return new ProductDetailsViewModel
         {
             Product = product,
@@ -148,27 +66,15 @@ public class ProductService
             AverageRating = reviews.Count == 0 ? 0 : reviews.Average(r => r.Rating),
             IsFavorite = userId != null
                 && await _context.Favorites.AnyAsync(f => f.UserId == userId && f.ProductId == productId),
-            SimilarProducts = await ToCards(similarProducts).ToListAsync()
+            SimilarProducts = await _products.GetSimilarAsync(product, 4)
         };
     }
 
-    public async Task<List<ProductCardViewModel>> GetFavoritesAsync(string userId)
-    {
-        IQueryable<Product> products = VisibleProducts
-            .Where(p => p.Favorites.Any(f => f.UserId == userId))
-            .OrderBy(p => p.Name);
-
-        return await ToCards(products).ToListAsync();
-    }
+    public Task<List<ProductCardViewModel>> GetFavoritesAsync(string userId) => _products.GetFavoritesAsync(userId);
 
     // ---------- Administration ----------
 
-    public async Task<Product?> FindWithSuppliersAsync(int productId)
-    {
-        return await _context.Products
-            .Include(p => p.ProductSuppliers)
-            .FirstOrDefaultAsync(p => p.ProductId == productId);
-    }
+    public Task<Product?> FindWithSuppliersAsync(int productId) => _products.FindWithSuppliersAsync(productId);
 
     public async Task CreateAsync(ProductFormViewModel form, string createdBy)
     {
@@ -186,13 +92,13 @@ public class ProductService
             });
         }
 
-        _context.Products.Add(product);
-        await _context.SaveChangesAsync();
+        _products.Add(product);
+        await _products.SaveChangesAsync();
     }
 
     public async Task<bool> UpdateAsync(ProductFormViewModel form)
     {
-        Product? product = await FindWithSuppliersAsync(form.ProductId);
+        Product? product = await _products.FindWithSuppliersAsync(form.ProductId);
         if (product == null)
         {
             return false;
@@ -200,7 +106,7 @@ public class ProductService
 
         // Le stock n'est pas modifié ici : il change seulement par un mouvement de stock.
         await CopyFormAsync(form, product);
-        await _context.SaveChangesAsync();
+        await _products.SaveChangesAsync();
         return true;
     }
 
@@ -235,32 +141,32 @@ public class ProductService
 
     public async Task<bool> ToggleActiveAsync(int productId)
     {
-        Product? product = await _context.Products.FindAsync(productId);
+        Product? product = await _products.FindAsync(productId);
         if (product == null)
         {
             return false;
         }
 
         product.IsActive = !product.IsActive;
-        await _context.SaveChangesAsync();
+        await _products.SaveChangesAsync();
         return true;
     }
 
     // Un produit déjà commandé ne peut pas être supprimé, pour préserver l'historique.
     public async Task<ServiceResult> DeleteAsync(int productId)
     {
-        Product? product = await _context.Products.FindAsync(productId);
+        Product? product = await _products.FindAsync(productId);
         if (product == null)
         {
             return ServiceResult.Fail("Produit introuvable.");
         }
-        if (await _context.OrderItems.AnyAsync(i => i.ProductId == productId))
+        if (await _products.HasOrdersAsync(productId))
         {
             return ServiceResult.Fail($"« {product.Name} » figure dans des commandes : désactivez-le au lieu de le supprimer.");
         }
 
-        _context.Products.Remove(product);
-        await _context.SaveChangesAsync();
+        _products.Remove(product);
+        await _products.SaveChangesAsync();
         _imageService.DeleteUploaded(product.ImageUrl);
         return ServiceResult.Ok($"« {product.Name} » a été supprimé.");
     }
