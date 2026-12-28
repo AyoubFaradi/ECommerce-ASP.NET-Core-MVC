@@ -58,6 +58,7 @@ public class StockController : AdminBaseController
         return View(await PagedList<StockMovement>.CreateAsync(movements, pageNumber, PageSize));
     }
 
+    [HttpGet]
     public async Task<IActionResult> Move(int id)
     {
         var model = new StockMovementFormViewModel { ProductId = id };

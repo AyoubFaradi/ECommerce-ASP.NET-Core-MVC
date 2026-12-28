@@ -29,6 +29,7 @@ public class PromotionsController : AdminBaseController
         return View(await PagedList<Promotion>.CreateAsync(promotions.OrderByDescending(p => p.EndDate), pageNumber, PageSize));
     }
 
+    [HttpGet]
     public IActionResult Create() => View("Form", new PromotionFormViewModel());
 
     [HttpPost]
@@ -48,6 +49,7 @@ public class PromotionsController : AdminBaseController
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
         Promotion? promotion = await _context.Promotions.FindAsync(id);

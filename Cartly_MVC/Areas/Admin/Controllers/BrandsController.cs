@@ -29,6 +29,7 @@ public class BrandsController : AdminBaseController
         return View(await PagedList<Brand>.CreateAsync(brands.OrderBy(b => b.Name), pageNumber, PageSize));
     }
 
+    [HttpGet]
     public IActionResult Create() => View("Form", new BrandFormViewModel());
 
     [HttpPost]
@@ -48,6 +49,7 @@ public class BrandsController : AdminBaseController
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
         Brand? brand = await _context.Brands.FindAsync(id);

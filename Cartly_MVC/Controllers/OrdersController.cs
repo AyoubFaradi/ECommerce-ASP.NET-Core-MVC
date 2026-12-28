@@ -110,6 +110,7 @@ public class OrdersController : BaseController
     }
 
     // Page de SIMULATION : aucune donnée bancaire n'y est demandée.
+    [HttpGet]
     public async Task<IActionResult> Pay(int id)
     {
         Order? order = await _paymentService.FindPayableOrderAsync(id, User.GetUserId());

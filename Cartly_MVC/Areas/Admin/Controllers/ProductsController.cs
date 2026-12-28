@@ -51,6 +51,7 @@ public class ProductsController : AdminBaseController
         });
     }
 
+    [HttpGet]
     public async Task<IActionResult> Create()
     {
         var model = new ProductFormViewModel();
@@ -73,6 +74,7 @@ public class ProductsController : AdminBaseController
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
         Product? product = await _productService.FindWithSuppliersAsync(id);

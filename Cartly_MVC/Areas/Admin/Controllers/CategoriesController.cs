@@ -29,6 +29,7 @@ public class CategoriesController : AdminBaseController
         return View(await PagedList<Category>.CreateAsync(categories.OrderBy(c => c.Name), pageNumber, PageSize));
     }
 
+    [HttpGet]
     public IActionResult Create() => View("Form", new CategoryFormViewModel());
 
     [HttpPost]
@@ -48,6 +49,7 @@ public class CategoriesController : AdminBaseController
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
         Category? category = await _context.Categories.FindAsync(id);

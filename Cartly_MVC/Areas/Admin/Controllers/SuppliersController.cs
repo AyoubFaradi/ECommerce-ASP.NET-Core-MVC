@@ -29,6 +29,7 @@ public class SuppliersController : AdminBaseController
         return View(await PagedList<Supplier>.CreateAsync(suppliers.OrderBy(s => s.Name), pageNumber, PageSize));
     }
 
+    [HttpGet]
     public IActionResult Create() => View("Form", new SupplierFormViewModel());
 
     [HttpPost]
@@ -48,6 +49,7 @@ public class SuppliersController : AdminBaseController
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
         Supplier? supplier = await _context.Suppliers.FindAsync(id);

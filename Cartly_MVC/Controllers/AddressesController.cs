@@ -27,6 +27,7 @@ public class AddressesController : BaseController
             .ToListAsync());
     }
 
+    [HttpGet]
     public IActionResult Create(string? returnUrl) => View("Form", new AddressViewModel { ReturnUrl = returnUrl });
 
     [HttpPost]
@@ -46,6 +47,7 @@ public class AddressesController : BaseController
         return RedirectAfterSave(model.ReturnUrl);
     }
 
+    [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
         Address? address = await FindMineAsync(id);

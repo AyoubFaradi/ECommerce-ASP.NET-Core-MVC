@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Cartly_MVC.Controllers;
 
+// Tout le contrôleur demande une connexion, sauf les actions marquées [AllowAnonymous].
+[Authorize]
 public class AccountController : BaseController
 {
     private readonly UserManager<ApplicationUser> _userManager;
@@ -17,9 +19,10 @@ public class AccountController : BaseController
         _signInManager = signInManager;
     }
 
+    [HttpGet, AllowAnonymous]
     public IActionResult Register() => View(new RegisterViewModel());
 
-    [HttpPost]
+    [HttpPost, AllowAnonymous]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
         if (!ModelState.IsValid)
@@ -50,9 +53,10 @@ public class AccountController : BaseController
         return RedirectToAction("Index", "Home");
     }
 
+    [HttpGet, AllowAnonymous]
     public IActionResult Login(string? returnUrl) => View(new LoginViewModel { ReturnUrl = returnUrl });
 
-    [HttpPost]
+    [HttpPost, AllowAnonymous]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
         if (!ModelState.IsValid)
@@ -94,20 +98,21 @@ public class AccountController : BaseController
         return RedirectToAction("Index", "Home");
     }
 
-    [HttpPost, Authorize]
+    [HttpPost]
     public async Task<IActionResult> Logout()
     {
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
     }
 
+    [AllowAnonymous]
     public IActionResult AccessDenied()
     {
         Response.StatusCode = StatusCodes.Status403Forbidden;
         return View();
     }
 
-    [Authorize]
+    [HttpGet]
     public async Task<IActionResult> Profile()
     {
         ApplicationUser? user = await _userManager.GetUserAsync(User);
@@ -124,7 +129,7 @@ public class AccountController : BaseController
         });
     }
 
-    [HttpPost, Authorize]
+    [HttpPost]
     public async Task<IActionResult> Profile(ProfileViewModel model)
     {
         if (!ModelState.IsValid)
@@ -147,10 +152,10 @@ public class AccountController : BaseController
         return RedirectToAction(nameof(Profile));
     }
 
-    [Authorize]
+    [HttpGet]
     public IActionResult ChangePassword() => View(new ChangePasswordViewModel());
 
-    [HttpPost, Authorize]
+    [HttpPost]
     public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
     {
         if (!ModelState.IsValid)
