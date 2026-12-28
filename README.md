@@ -1,4 +1,4 @@
-# Kalyo : application E-Commerce en ASP.NET Core MVC
+# Cartly : application E-Commerce en ASP.NET Core MVC
 
 Application web E-Commerce développée avec ASP.NET Core MVC, C#, Entity Framework Core et Microsoft SQL Server.
 
@@ -26,7 +26,7 @@ Application web E-Commerce développée avec ASP.NET Core MVC, C#, Entity Framew
 
 ## 1. Présentation générale
 
-Kalyo est une boutique en ligne généraliste : high-tech, maison, mode, sport et bureau.
+Cartly est une boutique en ligne généraliste : high-tech, maison, mode, sport et bureau.
 
 - Un **visiteur** consulte le catalogue.
 - Un **client** remplit son panier, passe commande et suit son avancement.
@@ -160,8 +160,8 @@ Les écrans de gestion les plus simples (catégories, marques, fournisseurs, pro
 ## 9. Structure des dossiers
 
 ```
-ECommerce_Solution/
-├── ECommerce_Solution.sln          Solution Visual Studio
+Cartly_Solution/
+├── Cartly_Solution.sln             Solution Visual Studio
 ├── README.md
 ├── .gitignore
 ├── dotnet-tools.json               Version de l'outil dotnet-ef
@@ -170,7 +170,7 @@ ECommerce_Solution/
 │   ├── CREDITS.md                  Auteurs des photos
 │   ├── MIGRATIONS.md               Guide des migrations
 │   └── TESTS.md                    Plan et résultats des tests
-└── ECommerce_MVC/
+└── Cartly_MVC/
     ├── Areas/Admin/
     │   ├── Controllers/            Contrôleurs de l'administration
     │   └── Views/                  Vues de l'administration
@@ -198,7 +198,7 @@ ECommerce_Solution/
 
 ## 10. Base de données
 
-La base s'appelle `DB_ECommerce`. Elle contient 24 tables, dont celles d'Identity et l'historique des migrations.
+La base s'appelle `DB_Cartly`. Elle contient 24 tables, dont celles d'Identity et l'historique des migrations.
 
 ### Tables
 
@@ -265,10 +265,10 @@ sqllocaldb start MSSQLLocalDB
 
 ## 12. Chaîne de connexion
 
-Elle se trouve dans `ECommerce_MVC/appsettings.json`. Elle utilise l'authentification Windows et ne contient aucun mot de passe :
+Elle se trouve dans `Cartly_MVC/appsettings.json`. Elle utilise l'authentification Windows et ne contient aucun mot de passe :
 
 ```json
-"DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=DB_ECommerce;Trusted_Connection=True"
+"DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=DB_Cartly;Trusted_Connection=True"
 ```
 
 | Serveur | Modification à faire |
@@ -301,8 +301,8 @@ La seconde commande installe `dotnet-ef`, l'outil de migration en ligne de comma
 
 | Action | Console du Gestionnaire de package | Ligne de commande |
 |---|---|---|
-| Créer ou mettre à jour la base | `Update-Database` | `dotnet ef database update --project ECommerce_MVC` |
-| Ajouter une migration | `Add-Migration NomDuChangement` | `dotnet ef migrations add NomDuChangement --project ECommerce_MVC` |
+| Créer ou mettre à jour la base | `Update-Database` | `dotnet ef database update --project Cartly_MVC` |
+| Ajouter une migration | `Add-Migration NomDuChangement` | `dotnet ef migrations add NomDuChangement --project Cartly_MVC` |
 
 Dans Visual Studio, la console s'ouvre avec **Outils > Gestionnaire de package NuGet > Console du Gestionnaire de package**.
 
@@ -315,18 +315,18 @@ La sauvegarde, l'annulation et la remise à zéro sont expliquées dans [docs/MI
 1. Choisissez **Cloner un dépôt** et collez l'adresse du projet :
 
    ```
-   https://github.com/AyoubFaradi/ECommerce-ASP.NET-Core-MVC.git
+   https://github.com/AyoubFaradi/Cartly.git
    ```
 
-2. Ouvrez `ECommerce_Solution.sln`.
-3. Faites un clic droit sur `ECommerce_MVC`, puis **Définir en tant que projet de démarrage**.
+2. Ouvrez `Cartly_Solution.sln`.
+3. Faites un clic droit sur `Cartly_MVC`, puis **Définir en tant que projet de démarrage**.
 4. Définissez les mots de passe de démonstration ([section 16](#16-comptes-de-démonstration)).
 5. Appuyez sur **F5**.
 
 En ligne de commande, depuis la racine de la solution :
 
 ```powershell
-dotnet run --project ECommerce_MVC --launch-profile http
+dotnet run --project Cartly_MVC --launch-profile http
 ```
 
 Le site est alors disponible sur http://localhost:5192.
@@ -337,13 +337,13 @@ En environnement de développement, le premier démarrage ajoute 20 produits, 3 
 
 | Rôle | E-mail | Secret à définir |
 |---|---|---|
-| Admin | `admin@kalyo.test` | `DemoAccounts:AdminPassword` |
-| Manager | `gestion@kalyo.test` | `DemoAccounts:ManagerPassword` |
-| Customer | `client@kalyo.test` | `DemoAccounts:CustomerPassword` |
+| Admin | `admin@cartly.test` | `DemoAccounts:AdminPassword` |
+| Manager | `gestion@cartly.test` | `DemoAccounts:ManagerPassword` |
+| Customer | `client@cartly.test` | `DemoAccounts:CustomerPassword` |
 
 **Les mots de passe ne sont pas dans ce dépôt.** Choisissez les vôtres avant le premier lancement.
 
-Dans Visual Studio, faites un clic droit sur `ECommerce_MVC`, puis **Gérer les secrets de l'utilisateur**, et collez ce contenu avec vos valeurs :
+Dans Visual Studio, faites un clic droit sur `Cartly_MVC`, puis **Gérer les secrets de l'utilisateur**, et collez ce contenu avec vos valeurs :
 
 ```json
 {
@@ -356,7 +356,7 @@ Dans Visual Studio, faites un clic droit sur `ECommerce_MVC`, puis **Gérer les 
 En ligne de commande, répétez cette commande pour chaque secret :
 
 ```powershell
-dotnet user-secrets set "DemoAccounts:AdminPassword" "VOTRE_MOT_DE_PASSE" --project ECommerce_MVC
+dotnet user-secrets set "DemoAccounts:AdminPassword" "VOTRE_MOT_DE_PASSE" --project Cartly_MVC
 ```
 
 À savoir :

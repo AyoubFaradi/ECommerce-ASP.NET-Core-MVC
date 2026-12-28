@@ -1,6 +1,6 @@
 # Migrations Entity Framework Core
 
-Une migration est une classe C# qui décrit un changement du schéma de la base. Les migrations sont dans `ECommerce_MVC/Migrations`. SQL Server garde la liste de celles déjà appliquées dans la table `__EFMigrationsHistory`.
+Une migration est une classe C# qui décrit un changement du schéma de la base. Les migrations sont dans `Cartly_MVC/Migrations`. SQL Server garde la liste de celles déjà appliquées dans la table `__EFMigrationsHistory`.
 
 | Migration | Contenu |
 |---|---|
@@ -10,10 +10,10 @@ Une migration est une classe C# qui décrit un changement du schéma de la base.
 
 | Action | Console NuGet (Visual Studio) | Ligne de commande (racine du projet) |
 |---|---|---|
-| Créer ou mettre à jour la base | `Update-Database` | `dotnet ef database update --project ECommerce_MVC` |
-| Ajouter une migration | `Add-Migration NomDuChangement` | `dotnet ef migrations add NomDuChangement --project ECommerce_MVC` |
-| Retirer la dernière, si non appliquée | `Remove-Migration` | `dotnet ef migrations remove --project ECommerce_MVC` |
-| Générer un script SQL | `Script-Migration` | `dotnet ef migrations script --project ECommerce_MVC -o script.sql` |
+| Créer ou mettre à jour la base | `Update-Database` | `dotnet ef database update --project Cartly_MVC` |
+| Ajouter une migration | `Add-Migration NomDuChangement` | `dotnet ef migrations add NomDuChangement --project Cartly_MVC` |
+| Retirer la dernière, si non appliquée | `Remove-Migration` | `dotnet ef migrations remove --project Cartly_MVC` |
+| Générer un script SQL | `Script-Migration` | `dotnet ef migrations script --project Cartly_MVC -o script.sql` |
 
 La première fois en ligne de commande, lancez `dotnet tool restore`.
 
@@ -26,10 +26,10 @@ La première fois en ligne de commande, lancez `dotnet tool restore`.
 
 ## Sauvegarder avant une mise à jour
 
-Dans SSMS : clic droit sur `DB_ECommerce`, **Tasks > Back Up**. Ou en SQL, dans un dossier existant :
+Dans SSMS : clic droit sur `DB_Cartly`, **Tasks > Back Up**. Ou en SQL, dans un dossier existant :
 
 ```sql
-BACKUP DATABASE DB_ECommerce TO DISK = 'C:\Sauvegardes\DB_ECommerce.bak';
+BACKUP DATABASE DB_Cartly TO DISK = 'C:\Sauvegardes\DB_Cartly.bak';
 ```
 
 ## Repartir de zéro
@@ -37,7 +37,7 @@ BACKUP DATABASE DB_ECommerce TO DISK = 'C:\Sauvegardes\DB_ECommerce.bak';
 Cette commande **supprime toutes les données** de la base :
 
 ```powershell
-dotnet ef database drop --project ECommerce_MVC
+dotnet ef database drop --project Cartly_MVC
 ```
 
 Au prochain lancement, l'application recrée la base et les données de démonstration.
