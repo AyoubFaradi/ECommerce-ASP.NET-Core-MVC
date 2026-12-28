@@ -22,7 +22,6 @@ Application web E-Commerce développée avec ASP.NET Core MVC, C#, Entity Framew
 16. [Comptes de démonstration](#16-comptes-de-démonstration)
 17. [Tests et fonctionnement](#17-tests-et-fonctionnement)
 18. [Limites et améliorations futures](#18-limites-et-améliorations-futures)
-19. [Crédits et licences](#19-crédits-et-licences)
 
 ## 1. Présentation générale
 
@@ -401,11 +400,6 @@ Le plan et les résultats sont dans [docs/TESTS.md](docs/TESTS.md).
 - Variantes de produits (taille, couleur).
 - Projet de tests automatisés avec xUnit.
 - Suivi de livraison avec un transporteur.
-
-## 19. Crédits et licences
-
-- Les photos des produits sont de vraies photographies issues d'Unsplash. Les auteurs et les liens sont dans [docs/CREDITS.md](docs/CREDITS.md). Les noms, marques et prix du catalogue sont fictifs.
-- Bootstrap et Bootstrap Icons sont distribués sous licence MIT.
 
 ---
 
