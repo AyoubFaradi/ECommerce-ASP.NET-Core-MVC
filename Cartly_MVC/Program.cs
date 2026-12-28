@@ -1,5 +1,6 @@
 using System.Globalization;
 using Cartly_MVC.Data;
+using Cartly_MVC.Middlewares;
 using Cartly_MVC.Models;
 using Cartly_MVC.Services;
 using Microsoft.AspNetCore.Identity;
@@ -63,6 +64,9 @@ builder.Services.AddControllersWithViews(options =>
 var app = builder.Build();
 
 // ---------- Traitement des requêtes ----------
+// Placé en premier : il voit la requête avant les autres middlewares, et la réponse après eux.
+app.UseMiddleware<RequestLoggingMiddleware>();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
