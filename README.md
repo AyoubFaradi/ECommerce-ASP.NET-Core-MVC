@@ -67,7 +67,7 @@ Ces pages sont accessibles sans compte.
 | Avis | Note de 1 à 5 et commentaire, réservés aux produits livrés |
 | Compte | Profil, mot de passe et adresses |
 
-La livraison coûte 5,90 €. Elle est offerte dès 100 € d'achat après remise. Ces valeurs se règlent dans la section `Store` de `appsettings.json`.
+Les prix sont affichés en dirhams (DH). La livraison coûte 59 DH. Elle est offerte dès 1 000 DH d'achat après remise. Ces valeurs se règlent dans la section `Store` de `appsettings.json`.
 
 ## 5. Administration
 

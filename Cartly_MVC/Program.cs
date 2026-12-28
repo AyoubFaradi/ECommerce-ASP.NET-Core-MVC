@@ -73,6 +73,7 @@ app.UseStatusCodePagesWithReExecute("/Home/StatusPage/{0}");
 // Langue et devise du site.
 var store = app.Configuration.GetSection("Store").Get<StoreSettings>() ?? new StoreSettings();
 var culture = new CultureInfo(store.Culture);
+culture.NumberFormat.CurrencySymbol = store.Currency;
 app.UseRequestLocalization(new RequestLocalizationOptions
 {
     DefaultRequestCulture = new(culture),

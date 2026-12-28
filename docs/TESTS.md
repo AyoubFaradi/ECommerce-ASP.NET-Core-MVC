@@ -27,7 +27,7 @@
 | Sécurité | Jeton antiforgery obligatoire, redirection externe bloquée, texte malveillant encodé, faux fichier PNG refusé, adresse d'un autre client refusée |
 | Rôles | Le gestionnaire accède seulement aux produits, au stock et aux commandes ; un administrateur ne peut pas désactiver son propre compte |
 | Catalogue | Recherche, filtres, prix décimaux, tri, pagination, page inexistante |
-| Totaux | 3 × 16,90 € = 50,70 €, remise de 10 % = 5,07 €, livraison 5,90 €, total 51,53 € |
+| Totaux | 3 × 169,00 DH = 507,00 DH, remise de 10 % = 50,70 DH, livraison 59,00 DH, total 515,30 DH |
 | Promotions | Code expiré refusé, pourcentage supérieur à 100 refusé |
 | Paiement simulé | Refus puis acceptation, remboursement après annulation, confirmation impossible avant paiement |
 | Concurrence | 4 clients pour 1 exemplaire : une seule commande. Trois envois simultanés du même panier : une seule commande |

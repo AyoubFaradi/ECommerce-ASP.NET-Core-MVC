@@ -70,26 +70,26 @@ public static class DemoDataSeeder
             });
         }
 
-        Add(tech, volta, supplierTech, "casque", "Casque audio Pulse", 129.90m, 40, "Casque sans fil à réduction de bruit.", "Un casque circum-aural confortable pour les longs trajets. Réduction de bruit active, 30 heures d'autonomie et étui rigide fourni.");
-        Add(tech, volta, supplierTech, "enceinte", "Enceinte portable Écho", 69.00m, 35, "Petite enceinte Bluetooth étanche.", "Un son équilibré dans un format qui tient dans la main. Résiste aux éclaboussures et fonctionne 12 heures sans recharge.");
-        Add(tech, nordlys, supplierTech, "montre", "Montre connectée Cadran", 179.00m, 18, "Suivi d'activité et notifications.", "Suivi du sommeil, du rythme cardiaque et de vos séances. Écran lisible en plein soleil et bracelet interchangeable.");
-        Add(tech, nordlys, supplierTech, "camera", "Appareil photo compact Focale", 349.00m, 9, "Compact numérique à objectif lumineux.", "Un compact simple à prendre en main, avec un objectif lumineux pour les photos d'intérieur et un écran orientable.");
-        Add(home, nordlys, supplierHome, "lampe", "Lampe de table Lueur", 54.50m, 28, "Lampe à intensité réglable.", "Une lumière douce pour le salon ou la table de nuit. Variateur tactile à trois niveaux et ampoule LED fournie.");
-        Add(home, atelier, supplierHome, "mug", "Mug en grès Matin", 16.90m, 80, "Mug émaillé à la main, 30 cl.", "Chaque mug est émaillé à la main, avec de légères variations de couleur. Compatible lave-vaisselle et micro-ondes.");
-        Add(home, atelier, supplierHome, "plante", "Cache-pot Terra", 24.00m, 45, "Cache-pot en terre cuite, 18 cm.", "Un cache-pot sobre en terre cuite, avec soucoupe assortie. La plante n'est pas fournie.");
-        Add(home, volta, supplierHome, "bouilloire", "Bouilloire Vapeur 1,2 L", 49.90m, 22, "Bouilloire électrique à arrêt automatique.", "Une bouilloire compacte de 1,2 litre avec arrêt automatique, filtre anticalcaire amovible et socle rotatif.");
-        Add(home, atelier, supplierHome, "coussin", "Coussin en lin Dune", 32.00m, 30, "Coussin déhoussable, 45 × 45 cm.", "Housse en lin lavé, douce et résistante. Garnissage fourni, fermeture invisible.");
-        Add(fashion, atelier, supplierHome, "sac", "Sac à dos Escale", 89.00m, 26, "Sac à dos 20 L avec poche ordinateur.", "Toile épaisse déperlante, poche matelassée pour ordinateur 15 pouces et bretelles rembourrées.");
-        Add(fashion, piste, supplierSport, "basket", "Baskets Foulée", 99.00m, 24, "Baskets légères pour tous les jours.", "Une semelle souple et une tige respirante pour marcher toute la journée.");
-        Add(fashion, nordlys, supplierHome, "lunettes", "Lunettes de soleil Rivage", 59.00m, 33, "Verres polarisés, protection UV400.", "Monture légère et verres polarisés. Livrées avec un étui souple.");
-        Add(fashion, atelier, supplierHome, "casquette", "Casquette Horizon", 27.50m, 5, "Casquette en coton réglable.", "Coton épais, visière courbée et fermeture métallique réglable à l'arrière.");
-        Add(sport, piste, supplierSport, "gourde", "Gourde isotherme Source", 29.90m, 60, "Garde le froid 24 h, 75 cl.", "Double paroi en acier inoxydable : 24 heures au froid, 12 heures au chaud. Bouchon étanche.");
-        Add(sport, piste, supplierSport, "ballon", "Ballon de football Match", 34.90m, 38, "Ballon taille 5, coutures renforcées.", "Un ballon d'entraînement à la trajectoire régulière, adapté aux terrains en herbe et synthétiques.");
-        Add(sport, piste, supplierSport, "haltere", "Haltères réglables Socle", 119.00m, 4, "Paire d'haltères de 2 à 10 kg.", "Changez de charge en quelques secondes. Livrés par paire avec leur support de rangement.");
-        Add(sport, volta, supplierSport, "tapis", "Tapis de yoga Calme", 39.00m, 0, "Tapis antidérapant, 6 mm.", "Une épaisseur de 6 mm pour protéger les articulations et une surface qui accroche. Sangle de transport fournie.");
-        Add(office, papier, supplierHome, "carnet", "Carnet Marge", 14.50m, 90, "Carnet pointillé A5, 192 pages.", "Papier épais qui ne laisse pas traverser l'encre, reliure à plat et marque-page.");
-        Add(office, papier, supplierHome, "stylo", "Stylo plume Ligne", 42.00m, 3, "Stylo plume rechargeable, pointe fine.", "Corps en aluminium brossé et plume en acier. Livré avec un convertisseur et deux cartouches.");
-        Add(office, volta, supplierTech, "clavier", "Clavier sans fil Touche", 79.00m, 21, "Clavier compact silencieux.", "Clavier AZERTY compact aux touches silencieuses. Se connecte à trois appareils et se recharge en USB-C.");
+        Add(tech, volta, supplierTech, "casque", "Casque audio Pulse", 1299.00m, 40, "Casque sans fil à réduction de bruit.", "Un casque circum-aural confortable pour les longs trajets. Réduction de bruit active, 30 heures d'autonomie et étui rigide fourni.");
+        Add(tech, volta, supplierTech, "enceinte", "Enceinte portable Écho", 690.00m, 35, "Petite enceinte Bluetooth étanche.", "Un son équilibré dans un format qui tient dans la main. Résiste aux éclaboussures et fonctionne 12 heures sans recharge.");
+        Add(tech, nordlys, supplierTech, "montre", "Montre connectée Cadran", 1790.00m, 18, "Suivi d'activité et notifications.", "Suivi du sommeil, du rythme cardiaque et de vos séances. Écran lisible en plein soleil et bracelet interchangeable.");
+        Add(tech, nordlys, supplierTech, "camera", "Appareil photo compact Focale", 3490.00m, 9, "Compact numérique à objectif lumineux.", "Un compact simple à prendre en main, avec un objectif lumineux pour les photos d'intérieur et un écran orientable.");
+        Add(home, nordlys, supplierHome, "lampe", "Lampe de table Lueur", 545.00m, 28, "Lampe à intensité réglable.", "Une lumière douce pour le salon ou la table de nuit. Variateur tactile à trois niveaux et ampoule LED fournie.");
+        Add(home, atelier, supplierHome, "mug", "Mug en grès Matin", 169.00m, 80, "Mug émaillé à la main, 30 cl.", "Chaque mug est émaillé à la main, avec de légères variations de couleur. Compatible lave-vaisselle et micro-ondes.");
+        Add(home, atelier, supplierHome, "plante", "Cache-pot Terra", 240.00m, 45, "Cache-pot en terre cuite, 18 cm.", "Un cache-pot sobre en terre cuite, avec soucoupe assortie. La plante n'est pas fournie.");
+        Add(home, volta, supplierHome, "bouilloire", "Bouilloire Vapeur 1,2 L", 499.00m, 22, "Bouilloire électrique à arrêt automatique.", "Une bouilloire compacte de 1,2 litre avec arrêt automatique, filtre anticalcaire amovible et socle rotatif.");
+        Add(home, atelier, supplierHome, "coussin", "Coussin en lin Dune", 320.00m, 30, "Coussin déhoussable, 45 × 45 cm.", "Housse en lin lavé, douce et résistante. Garnissage fourni, fermeture invisible.");
+        Add(fashion, atelier, supplierHome, "sac", "Sac à dos Escale", 890.00m, 26, "Sac à dos 20 L avec poche ordinateur.", "Toile épaisse déperlante, poche matelassée pour ordinateur 15 pouces et bretelles rembourrées.");
+        Add(fashion, piste, supplierSport, "basket", "Baskets Foulée", 990.00m, 24, "Baskets légères pour tous les jours.", "Une semelle souple et une tige respirante pour marcher toute la journée.");
+        Add(fashion, nordlys, supplierHome, "lunettes", "Lunettes de soleil Rivage", 590.00m, 33, "Verres polarisés, protection UV400.", "Monture légère et verres polarisés. Livrées avec un étui souple.");
+        Add(fashion, atelier, supplierHome, "casquette", "Casquette Horizon", 275.00m, 5, "Casquette en coton réglable.", "Coton épais, visière courbée et fermeture métallique réglable à l'arrière.");
+        Add(sport, piste, supplierSport, "gourde", "Gourde isotherme Source", 299.00m, 60, "Garde le froid 24 h, 75 cl.", "Double paroi en acier inoxydable : 24 heures au froid, 12 heures au chaud. Bouchon étanche.");
+        Add(sport, piste, supplierSport, "ballon", "Ballon de football Match", 349.00m, 38, "Ballon taille 5, coutures renforcées.", "Un ballon d'entraînement à la trajectoire régulière, adapté aux terrains en herbe et synthétiques.");
+        Add(sport, piste, supplierSport, "haltere", "Haltères réglables Socle", 1190.00m, 4, "Paire d'haltères de 2 à 10 kg.", "Changez de charge en quelques secondes. Livrés par paire avec leur support de rangement.");
+        Add(sport, volta, supplierSport, "tapis", "Tapis de yoga Calme", 390.00m, 0, "Tapis antidérapant, 6 mm.", "Une épaisseur de 6 mm pour protéger les articulations et une surface qui accroche. Sangle de transport fournie.");
+        Add(office, papier, supplierHome, "carnet", "Carnet Marge", 145.00m, 90, "Carnet pointillé A5, 192 pages.", "Papier épais qui ne laisse pas traverser l'encre, reliure à plat et marque-page.");
+        Add(office, papier, supplierHome, "stylo", "Stylo plume Ligne", 420.00m, 3, "Stylo plume rechargeable, pointe fine.", "Corps en aluminium brossé et plume en acier. Livré avec un convertisseur et deux cartouches.");
+        Add(office, volta, supplierTech, "clavier", "Clavier sans fil Touche", 790.00m, 21, "Clavier compact silencieux.", "Clavier AZERTY compact aux touches silencieuses. Se connecte à trois appareils et se recharge en USB-C.");
     }
 
     private static void AddPromotions(ApplicationDbContext context)
@@ -97,7 +97,7 @@ public static class DemoDataSeeder
         DateTime today = DateTime.Today;
         context.Promotions.AddRange(
             new Promotion { Code = "BIENVENUE10", DiscountType = DiscountType.Percentage, DiscountValue = 10, StartDate = today.AddMonths(-7), EndDate = today.AddMonths(6) },
-            new Promotion { Code = "MOINS15", DiscountType = DiscountType.FixedAmount, DiscountValue = 15, StartDate = today.AddDays(-5), EndDate = today.AddMonths(1) },
+            new Promotion { Code = "MOINS150", DiscountType = DiscountType.FixedAmount, DiscountValue = 150, StartDate = today.AddDays(-5), EndDate = today.AddMonths(1) },
             new Promotion { Code = "ETE2025", DiscountType = DiscountType.Percentage, DiscountValue = 20, StartDate = new DateTime(2025, 6, 1), EndDate = new DateTime(2025, 8, 31) });
     }
 
@@ -158,7 +158,7 @@ public static class DemoDataSeeder
                 StatusHistory = [new OrderStatusHistory { Status = OrderStatus.Pending, ChangedAt = date, ChangedBy = Author }]
             };
             order.Subtotal = order.Items.Sum(i => i.LineTotal);
-            order.ShippingCost = order.Subtotal >= 100 ? 0 : 5.90m;
+            order.ShippingCost = order.Subtotal >= 1000 ? 0 : 59m;
             order.Total = order.Subtotal + order.ShippingCost;
 
             DateTime lastChange = status == OrderStatus.Pending ? date : date.AddDays(2);

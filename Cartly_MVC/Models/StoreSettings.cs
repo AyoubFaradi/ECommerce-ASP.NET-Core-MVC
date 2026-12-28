@@ -5,8 +5,11 @@ public class StoreSettings
 {
     public string Name { get; set; } = "Cartly";
 
-    // La culture détermine la devise : fr-FR = €, fr-MA = DH, fr-CA = $.
+    // La culture détermine le format des dates et des nombres.
     public string Culture { get; set; } = "fr-FR";
+
+    // Symbole affiché après les prix.
+    public string Currency { get; set; } = "DH";
 
     public decimal ShippingCost { get; set; }
     public decimal FreeShippingThreshold { get; set; }

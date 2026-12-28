@@ -1,8 +1,17 @@
 @model List<Category>
+@{
+    // Le lien de la page affichée est mis en évidence.
+    bool isCatalog = (string?)ViewContext.RouteData.Values["controller"] == "Products"
+        && (string?)ViewContext.RouteData.Values["action"] == "Index";
+    string currentId = ViewContext.HttpContext.Request.Query["categoryId"].ToString();
+}
 <nav class="category-nav" aria-label="Catégories">
-    <a asp-area="" asp-controller="Products" asp-action="Index">Tous les produits</a>
+    <a asp-area="" asp-controller="Products" asp-action="Index" aria-current="@(isCatalog && currentId == "" ? "page" : null)">
+        <i class="bi bi-grid" aria-hidden="true"></i>Tous les produits
+    </a>
     @foreach (Category category in Model)
     {
-        <a asp-area="" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.CategoryId">@category.Name</a>
+        <a asp-area="" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.CategoryId"
+           aria-current="@(isCatalog && currentId == category.CategoryId.ToString() ? "page" : null)">@category.Name</a>
     }
 </nav>

@@ -228,5 +228,5 @@ Le client peut annuler tant que la commande est « En attente » ou « Confirmé
 | **Énumérations stockées en texte** | Les statuts sont lisibles directement dans SSMS |
 | **Panier réservé aux clients connectés** | Le panier est conservé en base et retrouvé à la connexion suivante |
 | **Chiffre d'affaires = paiements au statut « Payé »** | Exclut les commandes non payées, annulées ou remboursées |
-| **Livraison à 5,90 €, offerte dès 100 € après remise** | Règle simple, modifiable dans `appsettings.json` |
-| **Devise en euros** | Modifiable dans `appsettings.json` : `fr-MA` affiche des dirhams |
+| **Livraison à 59 DH, offerte dès 1 000 DH après remise** | Règle simple, modifiable dans `appsettings.json` |
+| **Devise en dirhams (DH)** | Modifiable dans `appsettings.json` avec `Store:Currency` |

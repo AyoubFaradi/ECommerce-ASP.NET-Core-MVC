@@ -5,20 +5,23 @@
 </head>
 <body>
     <div class="demo-bar d-print-none">
-        <div class="container py-1">Boutique fictive, projet académique. Livraison offerte dès @Store.Value.FreeShippingThreshold.ToString("C0") d'achat.</div>
+        <div class="container">
+            <span><i class="bi bi-truck" aria-hidden="true"></i>Livraison offerte dès @Store.Value.FreeShippingThreshold.ToString("C0")</span>
+            <span class="extra"><i class="bi bi-cash-coin" aria-hidden="true"></i>Paiement à la livraison</span>
+            <span class="ms-auto">Boutique fictive<span class="extra">, projet académique</span></span>
+        </div>
     </div>
     <header class="store-header d-print-none">
-        <div class="container d-flex flex-wrap align-items-center gap-2 gap-md-3 py-3">
+        <div class="container header-main">
             <a class="store-logo" asp-area="" asp-controller="Home" asp-action="Index">
                 <img src="~/favicon.svg" alt="" />@Store.Value.Name
             </a>
             <form class="store-search" asp-area="" asp-controller="Products" asp-action="Index" method="get" role="search">
-                <div class="input-group">
-                    <input class="form-control" type="search" name="search" value="@Context.Request.Query["search"]" placeholder="Rechercher un produit ou une marque" aria-label="Rechercher un produit" />
-                    <button class="btn btn-primary" aria-label="Lancer la recherche"><i class="bi bi-search" aria-hidden="true"></i></button>
-                </div>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" name="search" value="@Context.Request.Query["search"]" placeholder="Rechercher un produit ou une marque" aria-label="Rechercher un produit" />
+                <button aria-label="Lancer la recherche"><span>Rechercher</span><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             </form>
-            <div class="d-flex align-items-center ms-auto">
+            <div class="header-actions">
                 @if (User.IsInRole(AppRoles.Admin) || User.IsInRole(AppRoles.Manager))
                 {
                     <a class="header-link" asp-area="Admin" asp-controller="@(User.IsInRole(AppRoles.Admin) ? "Dashboard" : "Orders")" asp-action="Index" title="Administration">
@@ -27,7 +30,7 @@
                 }
                 @if (User.IsInRole(AppRoles.Customer))
                 {
-                    <a class="header-link" asp-area="" asp-controller="Favorites" asp-action="Index" aria-label="Mes favoris"><i class="bi bi-heart" aria-hidden="true"></i></a>
+                    <a class="header-link" asp-area="" asp-controller="Favorites" asp-action="Index" aria-label="Mes favoris"><i class="bi bi-heart" aria-hidden="true"></i><span class="text">Favoris</span></a>
                     @await Component.InvokeAsync("CartBadge")
                 }
                 @if (User.Identity?.IsAuthenticated == true)
@@ -55,12 +58,15 @@
                 }
                 else
                 {
-                    <a class="header-link" asp-area="" asp-controller="Account" asp-action="Login"><i class="bi bi-person" aria-hidden="true"></i>Se connecter</a>
+                    <a class="header-link" asp-area="" asp-controller="Account" asp-action="Login" aria-label="Se connecter"><i class="bi bi-person" aria-hidden="true"></i><span class="text">Se connecter</span></a>
+                    <a class="header-cta" asp-area="" asp-controller="Account" asp-action="Register">Créer un compte</a>
                 }
             </div>
         </div>
-        <div class="container">
-            @await Component.InvokeAsync("CategoryMenu")
+        <div class="header-nav">
+            <div class="container">
+                @await Component.InvokeAsync("CategoryMenu")
+            </div>
         </div>
     </header>
 
