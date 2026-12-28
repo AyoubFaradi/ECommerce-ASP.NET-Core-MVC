@@ -127,6 +127,9 @@ classDiagram
     OrderService --> StockService
     CartService --> PromotionService
     ProductService --> ImageService
+    ProductService --> IProductRepository
+    ProductRepository ..|> IProductRepository
+    ProductRepository --> ApplicationDbContext
     OrderService --> ApplicationDbContext
     StockService --> ApplicationDbContext
     class OrderService {
@@ -222,6 +225,8 @@ Le client peut annuler tant que la commande est « En attente » ou « Confirmé
 | **.NET 10** | Version à support long terme, conforme à l'exigence « .NET 8 ou supérieur » |
 | **Une seule application web** | Plus simple à comprendre qu'un découpage en plusieurs projets |
 | **Services sans interface** | Une seule implémentation existe : une interface ajouterait du code sans utilité ici |
+| **Repository pour les produits seulement** | Les requêtes du catalogue sont les plus longues : elles sont séparées des règles métier. Ailleurs, `DbContext` suffit, car il joue déjà ce rôle |
+| **Middleware de journalisation placé en premier** | Il mesure la durée totale et voit le code de réponse final, même pour une page 404 |
 | **Stock modifié par `UPDATE ... WHERE StockQuantity >= quantité`** | SQL Server vérifie et modifie en une seule opération : deux clients ne peuvent pas acheter le dernier exemplaire |
 | **Prix, nom et adresse copiés dans la commande** | L'historique reste juste même si le produit ou l'adresse change |
 | **Suppressions limitées (`Restrict`)** | Les commandes sont des traces commerciales ; un produit déjà vendu se désactive |

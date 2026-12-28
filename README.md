@@ -110,7 +110,8 @@ Mesures de sécurité présentes dans le code :
 
 - mots de passe hachés par Identity : 8 caractères minimum, avec une majuscule, une minuscule et un chiffre ;
 - compte verrouillé 5 minutes après 5 échecs de connexion ;
-- droits vérifiés côté serveur avec `[Authorize]` ;
+- droits vérifiés côté serveur avec `[Authorize]`, pages publiques du compte ouvertes avec `[AllowAnonymous]` ;
+- formulaires vérifiés dans le navigateur, puis toujours par le serveur ;
 - jeton antiforgery vérifié sur chaque formulaire ;
 - compte désactivé ou rôle modifié pris en compte en une minute au maximum ;
 - photos envoyées contrôlées (JPG, PNG ou WebP, 2 Mo maximum) puis renommées ;
@@ -119,9 +120,9 @@ Mesures de sécurité présentes dans le code :
 ## 7. Architecture ASP.NET Core MVC
 
 ```
-Navigateur -> Contrôleur -> Service -> ApplicationDbContext -> SQL Server
-                  |
-                  +-> ViewModel -> Vue Razor -> HTML
+Navigateur -> Middlewares -> Contrôleur -> Service -> ApplicationDbContext -> SQL Server
+                                 |
+                                 +-> ViewModel -> Vue Razor -> HTML
 ```
 
 | Couche | Dossier | Rôle |
@@ -131,6 +132,8 @@ Navigateur -> Contrôleur -> Service -> ApplicationDbContext -> SQL Server
 | Contrôleur | `Controllers` | Reçoit la requête, vérifie le formulaire et choisit la vue |
 | Service | `Services` | Règles métier : panier, commande, stock, paiement, promotions |
 | ViewModel | `ViewModels` | Données d'une page et règles de validation |
+| Repository | `Repositories` | Requêtes sur les produits, derrière l'interface `IProductRepository` |
+| Middleware | `Middlewares` | Journalise chaque requête : adresse, code de réponse et durée |
 | Données | `Data` | Configuration des tables et données initiales |
 
 ### Exemple : confirmer une commande
@@ -143,7 +146,7 @@ Navigateur -> Contrôleur -> Service -> ApplicationDbContext -> SQL Server
 
 Ainsi, deux clients ne peuvent pas acheter le même dernier exemplaire.
 
-Les écrans de gestion les plus simples (catégories, marques, fournisseurs, promotions) utilisent directement le `DbContext`. Les diagrammes et les choix techniques sont dans [docs/CONCEPTION.md](docs/CONCEPTION.md).
+`ProductService` passe par `IProductRepository` pour lire et enregistrer les produits. Les écrans de gestion les plus simples (catégories, marques, fournisseurs, promotions) utilisent directement le `DbContext`. Les diagrammes et les choix techniques sont dans [docs/CONCEPTION.md](docs/CONCEPTION.md).
 
 ## 8. Technologies utilisées
 
@@ -179,9 +182,11 @@ Cartly_Solution/
     │   ├── DbInitializer.cs        Migrations, rôles et comptes
     │   └── DemoDataSeeder.cs       Catalogue et commandes de démonstration
     ├── Extensions/                 Méthodes utilitaires
+    ├── Middlewares/                Journal des requêtes HTTP
     ├── Migrations/                 Historique du schéma de la base
     ├── Models/                     Entités et énumérations
     ├── Properties/                 Profils de lancement
+    ├── Repositories/               Accès aux produits
     ├── Services/                   Règles métier
     ├── ViewComponents/             Compteur du panier et menu des catégories
     ├── ViewModels/                 Données et validation des pages
@@ -197,7 +202,7 @@ Cartly_Solution/
 
 ## 10. Base de données
 
-La base s'appelle `DB_Cartly`. Elle contient 24 tables, dont celles d'Identity et l'historique des migrations.
+La base s'appelle `DB_Cartly`. Elle contient 26 tables, dont celles d'Identity et l'historique des migrations.
 
 ### Tables
 
@@ -209,6 +214,7 @@ La base s'appelle `DB_Cartly`. Elle contient 24 tables, dont celles d'Identity e
 | Stock | `StockMovements` | Entrées et sorties |
 | Client | `Addresses`, `Carts`, `CartItems`, `Favorites`, `Reviews` | Données du client |
 | Vente | `Orders`, `OrderItems`, `OrderStatusHistories`, `Payments`, `Promotions` | Commandes, paiements et codes promo |
+| Assistant | `ChatConversations`, `ChatMessages` | Tables prêtes pour un futur assistant, pas encore utilisées |
 | Technique | `__EFMigrationsHistory` | Migrations déjà appliquées |
 
 ### Relations principales
@@ -226,6 +232,7 @@ La base s'appelle `DB_Cartly`. Elle contient 24 tables, dont celles d'Identity e
 | `Orders` et `OrderItems` | 1-N | Une commande contient des lignes |
 | `Orders` et `Payments` | 1-N | Un paiement refusé peut être retenté |
 | `Promotions` et `Orders` | 1-N, facultative | Une commande peut utiliser un code promo |
+| `ChatConversations` et `ChatMessages` | 1-N | Une conversation contient des messages |
 | `Users` et `Products` | N-N, par `Favorites` et `Reviews` | Favoris et avis |
 
 ### Règles garanties par la base

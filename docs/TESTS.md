@@ -1,6 +1,6 @@
 # Plan et résultats des tests
 
-**Date** : 27 décembre 2026. **Résultat** : 85 vérifications réussies sur 85.
+**Date** : 28 décembre 2026. **Résultat** : 85 vérifications réussies sur 85.
 
 **Méthode** : un script envoie de vraies requêtes HTTP à l'application (formulaires, cookies, jetons antiforgery), puis contrôle le résultat dans SQL Server. Les tests utilisent une base séparée, créée par les migrations. L'interface a ensuite été contrôlée dans un navigateur, en 1366 px et en 375 px de large.
 
@@ -25,6 +25,8 @@
 |---|---|
 | Comptes | Mot de passe haché, mot de passe faible refusé, verrouillage après 5 échecs, compte désactivé refusé, changement de mot de passe |
 | Sécurité | Jeton antiforgery obligatoire, redirection externe bloquée, texte malveillant encodé, faux fichier PNG refusé, adresse d'un autre client refusée |
+| Formulaires | Messages en français affichés dans le navigateur sans envoi (inscription et produit), prix décimal accepté |
+| Accès | Un visiteur est renvoyé vers la connexion pour le profil et le mot de passe |
 | Rôles | Le gestionnaire accède seulement aux produits, au stock et aux commandes ; un administrateur ne peut pas désactiver son propre compte |
 | Catalogue | Recherche, filtres, prix décimaux, tri, pagination, page inexistante |
 | Totaux | 3 × 169,00 DH = 507,00 DH, remise de 10 % = 50,70 DH, livraison 59,00 DH, total 515,30 DH |
