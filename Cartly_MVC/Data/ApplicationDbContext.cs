@@ -27,6 +27,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Favorite> Favorites => Set<Favorite>();
     public DbSet<Promotion> Promotions => Set<Promotion>();
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
+    public DbSet<ChatConversation> ChatConversations => Set<ChatConversation>();
+    public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
     {
@@ -39,6 +41,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Properties<PaymentStatus>().HaveConversion<string>().HaveMaxLength(20);
         builder.Properties<DiscountType>().HaveConversion<string>().HaveMaxLength(20);
         builder.Properties<StockMovementType>().HaveConversion<string>().HaveMaxLength(20);
+        builder.Properties<ChatRole>().HaveConversion<string>().HaveMaxLength(20);
     }
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -49,6 +52,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         ConfigureCatalog(builder);
         ConfigureCustomerData(builder);
         ConfigureOrders(builder);
+        ConfigureChat(builder);
     }
 
     // Les tables d'Identity prennent les noms du cahier des charges (Users, Roles...).
@@ -152,5 +156,17 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             item.HasOne(i => i.Product).WithMany(p => p.OrderItems)
                 .HasForeignKey(i => i.ProductId).OnDelete(DeleteBehavior.Restrict);
         });
+    }
+
+    private static void ConfigureChat(ModelBuilder builder)
+    {
+        // Un client a plusieurs conversations, une conversation a plusieurs messages (One-to-Many).
+        // Cascade : supprimer une conversation supprime ses messages.
+        builder.Entity<ChatConversation>()
+            .HasOne(c => c.User).WithMany(u => u.ChatConversations)
+            .HasForeignKey(c => c.UserId).OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<ChatMessage>()
+            .HasOne(m => m.Conversation).WithMany(c => c.Messages)
+            .HasForeignKey(m => m.ChatConversationId).OnDelete(DeleteBehavior.Cascade);
     }
 }

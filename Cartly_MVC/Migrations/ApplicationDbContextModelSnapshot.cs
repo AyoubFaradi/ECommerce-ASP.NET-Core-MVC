@@ -257,6 +257,64 @@ namespace Cartly_MVC.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("Cartly_MVC.Models.ChatConversation", b =>
+                {
+                    b.Property<int>("ChatConversationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ChatConversationId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("ChatConversationId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ChatConversations");
+                });
+
+            modelBuilder.Entity("Cartly_MVC.Models.ChatMessage", b =>
+                {
+                    b.Property<int>("ChatMessageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ChatMessageId"));
+
+                    b.Property<int>("ChatConversationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("ChatMessageId");
+
+                    b.HasIndex("ChatConversationId");
+
+                    b.ToTable("ChatMessages");
+                });
+
             modelBuilder.Entity("Cartly_MVC.Models.Favorite", b =>
                 {
                     b.Property<string>("UserId")
@@ -875,6 +933,28 @@ namespace Cartly_MVC.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("Cartly_MVC.Models.ChatConversation", b =>
+                {
+                    b.HasOne("Cartly_MVC.Models.ApplicationUser", "User")
+                        .WithMany("ChatConversations")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Cartly_MVC.Models.ChatMessage", b =>
+                {
+                    b.HasOne("Cartly_MVC.Models.ChatConversation", "Conversation")
+                        .WithMany("Messages")
+                        .HasForeignKey("ChatConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Conversation");
+                });
+
             modelBuilder.Entity("Cartly_MVC.Models.Favorite", b =>
                 {
                     b.HasOne("Cartly_MVC.Models.Product", "Product")
@@ -1092,6 +1172,8 @@ namespace Cartly_MVC.Migrations
 
                     b.Navigation("Cart");
 
+                    b.Navigation("ChatConversations");
+
                     b.Navigation("Favorites");
 
                     b.Navigation("Orders");
@@ -1112,6 +1194,11 @@ namespace Cartly_MVC.Migrations
             modelBuilder.Entity("Cartly_MVC.Models.Category", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Cartly_MVC.Models.ChatConversation", b =>
+                {
+                    b.Navigation("Messages");
                 });
 
             modelBuilder.Entity("Cartly_MVC.Models.Order", b =>
