@@ -39,14 +39,14 @@
                     </div>
                     <div class="col-sm-4">
                         <label asp-for="Price" class="form-label"></label>
-                        <input asp-for="Price" type="number" step="0.01" min="0.01" class="form-control" />
+                        <input asp-for="Price" type="number" step="0.01" class="form-control" />
                         <span asp-validation-for="Price"></span>
                     </div>
                     <div class="col-sm-4">
                         @if (isNew)
                         {
                             <label asp-for="StockQuantity" class="form-label"></label>
-                            <input asp-for="StockQuantity" min="0" class="form-control" />
+                            <input asp-for="StockQuantity" class="form-control" />
                             <span asp-validation-for="StockQuantity"></span>
                         }
                         else
@@ -59,7 +59,7 @@
                     </div>
                     <div class="col-sm-4">
                         <label asp-for="LowStockThreshold" class="form-label"></label>
-                        <input asp-for="LowStockThreshold" min="0" class="form-control" />
+                        <input asp-for="LowStockThreshold" class="form-control" />
                         <span asp-validation-for="LowStockThreshold"></span>
                     </div>
                 </div>
@@ -108,3 +108,6 @@
         <a class="btn btn-link" asp-action="Index">Annuler</a>
     </div>
 </form>
+@section Scripts {
+    <partial name="_ValidationScripts" />
+}

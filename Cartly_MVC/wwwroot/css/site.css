@@ -56,6 +56,7 @@ h3 { font-size: 1.1rem; }
 .form-check-input { border-color: #7f958a; }
 .form-control:disabled { background-color: var(--page); }
 .form-label { font-weight: 600; margin-bottom: .3rem; }
+.input-validation-error { border-color: #b02a37; }
 .field-validation-error { color: #b02a37; font-size: .875rem; }
 .validation-summary-errors ul { margin: 0; padding-left: 1.1rem; }
 .validation-summary-valid { display: none; }

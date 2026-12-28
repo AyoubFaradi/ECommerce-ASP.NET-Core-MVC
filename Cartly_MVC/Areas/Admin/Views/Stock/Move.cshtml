@@ -19,7 +19,7 @@
             </div>
             <div class="mb-3">
                 <label asp-for="Quantity" class="form-label"></label>
-                <input asp-for="Quantity" min="1" class="form-control" />
+                <input asp-for="Quantity" class="form-control" />
                 <span asp-validation-for="Quantity"></span>
             </div>
             <div class="mb-3">
@@ -42,3 +42,6 @@
         </div>
     </div>
 </div>
+@section Scripts {
+    <partial name="_ValidationScripts" />
+}

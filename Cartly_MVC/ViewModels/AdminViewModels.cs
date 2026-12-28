@@ -24,22 +24,27 @@ public class ProductFormViewModel
     public string Description { get; set; } = string.Empty;
 
     [Display(Name = "Prix")]
+    [Required(ErrorMessage = "Le prix est obligatoire.")]
     [Range(0.01, 1000000, ErrorMessage = "Le prix doit être supérieur à 0.")]
     public decimal Price { get; set; }
 
     [Display(Name = "Stock initial")]
+    [Required(ErrorMessage = "Le stock est obligatoire.")]
     [Range(0, 100000, ErrorMessage = "Le stock doit être compris entre {1} et {2}.")]
     public int StockQuantity { get; set; }
 
     [Display(Name = "Seuil de stock faible")]
+    [Required(ErrorMessage = "Le seuil est obligatoire.")]
     [Range(0, 10000, ErrorMessage = "Le seuil doit être compris entre {1} et {2}.")]
     public int LowStockThreshold { get; set; } = 5;
 
     [Display(Name = "Catégorie")]
+    [Required(ErrorMessage = "Choisissez une catégorie.")]
     [Range(1, int.MaxValue, ErrorMessage = "Choisissez une catégorie.")]
     public int CategoryId { get; set; }
 
     [Display(Name = "Marque")]
+    [Required(ErrorMessage = "Choisissez une marque.")]
     [Range(1, int.MaxValue, ErrorMessage = "Choisissez une marque.")]
     public int BrandId { get; set; }
 
@@ -138,18 +143,22 @@ public class PromotionFormViewModel : IValidatableObject
     public string Code { get; set; } = string.Empty;
 
     [Display(Name = "Type de remise")]
+    [Required(ErrorMessage = "Choisissez un type de remise.")]
     [EnumDataType(typeof(DiscountType), ErrorMessage = "Choisissez un type de remise.")]
     public DiscountType DiscountType { get; set; }
 
     [Display(Name = "Valeur")]
+    [Required(ErrorMessage = "La valeur est obligatoire.")]
     [Range(0.01, 100000, ErrorMessage = "La valeur doit être supérieure à 0.")]
     public decimal DiscountValue { get; set; }
 
     [Display(Name = "Date de début")]
+    [Required(ErrorMessage = "La date de début est obligatoire.")]
     [DataType(DataType.Date)]
     public DateTime StartDate { get; set; } = DateTime.Today;
 
     [Display(Name = "Date de fin")]
+    [Required(ErrorMessage = "La date de fin est obligatoire.")]
     [DataType(DataType.Date)]
     public DateTime EndDate { get; set; } = DateTime.Today.AddMonths(1);
 
@@ -177,10 +186,12 @@ public class StockMovementFormViewModel
     public int ProductId { get; set; }
 
     [Display(Name = "Type de mouvement")]
+    [Required(ErrorMessage = "Choisissez un type de mouvement.")]
     [EnumDataType(typeof(StockMovementType), ErrorMessage = "Choisissez un type de mouvement.")]
     public StockMovementType Type { get; set; }
 
     [Display(Name = "Quantité")]
+    [Required(ErrorMessage = "La quantité est obligatoire.")]
     [Range(1, 100000, ErrorMessage = "La quantité doit être supérieure à 0.")]
     public int Quantity { get; set; } = 1;
 

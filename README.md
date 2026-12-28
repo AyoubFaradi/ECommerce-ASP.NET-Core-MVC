@@ -153,7 +153,7 @@ Les écrans de gestion les plus simples (catégories, marques, fournisseurs, pro
 | Accès aux données | Entity Framework Core 10 |
 | Base de données | Microsoft SQL Server (LocalDB par défaut) |
 | Authentification | ASP.NET Core Identity |
-| Interface | Razor, HTML5, CSS3, Bootstrap 5, Bootstrap Icons, JavaScript natif |
+| Interface | Razor, HTML5, CSS3, Bootstrap 5, Bootstrap Icons, JavaScript natif, jQuery Validation (formulaires) |
 | Outils | Visual Studio 2026, Git, GitHub |
 
 ## 9. Structure des dossiers
@@ -189,7 +189,7 @@ Cartly_Solution/
     ├── wwwroot/
     │   ├── css/ et js/             Styles et scripts du site
     │   ├── images/                 Photos des produits
-    │   ├── lib/                    Bootstrap et Bootstrap Icons
+    │   ├── lib/                    Bootstrap, Bootstrap Icons, jQuery
     │   └── uploads/                Photos envoyées depuis l'administration
     ├── appsettings.json            Configuration, sans mot de passe
     └── Program.cs                  Démarrage de l'application

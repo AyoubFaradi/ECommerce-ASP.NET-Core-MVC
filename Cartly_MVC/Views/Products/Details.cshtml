@@ -106,10 +106,12 @@
                                     <option value="2">2 - Décevant</option>
                                     <option value="1">1 - Mauvais</option>
                                 </select>
+                                <span asp-validation-for="ReviewForm.Rating"></span>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label" asp-for="ReviewForm.Comment"></label>
                                 <textarea class="form-control" rows="3" asp-for="ReviewForm.Comment"></textarea>
+                                <span asp-validation-for="ReviewForm.Comment"></span>
                             </div>
                             <button class="btn btn-primary">Publier l'avis</button>
                         </form>
@@ -133,4 +135,10 @@
             <div class="col"><partial name="_ProductCard" model="similar" /></div>
         }
     </div>
+}
+@section Scripts {
+    @if (Model.CanReview)
+    {
+        <partial name="_ValidationScripts" />
+    }
 }

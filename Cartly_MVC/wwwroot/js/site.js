@@ -1,14 +1,7 @@
-// JavaScript natif, sans bibliothèque.
+// JavaScript natif. La validation des formulaires est dans _ValidationScripts.cshtml.
 // Les contrôles importants restent faits côté serveur : ce fichier améliore seulement le confort.
 
-// 1. Ajoute l'attribut HTML "required" aux champs marqués [Required] dans les ViewModels.
-document.querySelectorAll("[data-val-required]").forEach(function (field) {
-    if (field.type !== "checkbox" && field.type !== "hidden") {
-        field.required = true;
-    }
-});
-
-// 2. Demande une confirmation avant d'envoyer un formulaire qui possède l'attribut data-confirm.
+// 1. Demande une confirmation avant d'envoyer un formulaire qui possède l'attribut data-confirm.
 const confirmDialog = document.getElementById("confirm-dialog");
 let formToConfirm = null;
 
@@ -31,14 +24,14 @@ if (confirmDialog) {
     });
 }
 
-// 3. Envoie automatiquement le formulaire quand la valeur d'un champ data-auto-submit change.
+// 2. Envoie automatiquement le formulaire quand la valeur d'un champ data-auto-submit change.
 document.querySelectorAll("[data-auto-submit]").forEach(function (field) {
     field.addEventListener("change", function () {
         field.form.requestSubmit();
     });
 });
 
-// 4. Affiche un aperçu de l'image choisie dans le formulaire produit.
+// 3. Affiche un aperçu de l'image choisie dans le formulaire produit.
 const imageInput = document.getElementById("ImageFile");
 if (imageInput) {
     imageInput.addEventListener("change", function () {
@@ -48,7 +41,7 @@ if (imageInput) {
     });
 }
 
-// 5. Bouton d'impression de la facture.
+// 4. Bouton d'impression de la facture.
 document.querySelectorAll("[data-print]").forEach(function (button) {
     button.addEventListener("click", function () { window.print(); });
 });
