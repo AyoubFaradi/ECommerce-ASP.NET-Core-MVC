@@ -1,5 +1,8 @@
 using System.Globalization;
+using System.Threading.RateLimiting;
+using Cartly_MVC.Controllers;
 using Cartly_MVC.Data;
+using Cartly_MVC.Extensions;
 using Cartly_MVC.Middlewares;
 using Cartly_MVC.Models;
 using Cartly_MVC.Repositories;
@@ -54,6 +57,20 @@ builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<PaymentService>();
 builder.Services.AddScoped<DashboardService>();
 
+// ---------- Assistant IA ----------
+builder.Services.Configure<AzureOpenAISettings>(builder.Configuration.GetSection("AzureOpenAI"));
+builder.Services.AddScoped<IAIChatService, AIChatService>();
+builder.Services.AddScoped<ChatService>();
+
+// Chaque question est facturée par Azure : 10 questions par minute et par client au maximum.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy(ChatController.RateLimitPolicy, context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.GetUserId(),
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+});
+
 // ---------- MVC ----------
 builder.Services.AddControllersWithViews(options =>
 {
@@ -94,6 +111,7 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapControllerRoute(
     name: "areas",

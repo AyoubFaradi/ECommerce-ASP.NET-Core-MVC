@@ -14,6 +14,10 @@ public interface IProductRepository
     Task<PagedList<ProductCardViewModel>> SearchAsync(ProductFilterViewModel filter, int pageSize);
     Task<Product?> FindVisibleAsync(int productId);
 
+    // Assistant : catalogue transmis à l'IA, puis produits qu'elle recommande.
+    Task<List<Product>> GetCatalogAsync(int maxCount);
+    Task<List<ProductCardViewModel>> GetByIdsAsync(List<int> productIds);
+
     // Administration : tous les produits.
     Task<Product?> FindAsync(int productId);
     Task<Product?> FindWithSuppliersAsync(int productId);

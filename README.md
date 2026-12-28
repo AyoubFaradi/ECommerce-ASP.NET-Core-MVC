@@ -66,6 +66,7 @@ Ces pages sont accessibles sans compte.
 | Favoris | Ajout et retrait de produits |
 | Avis | Note de 1 à 5 et commentaire, réservés aux produits livrés |
 | Compte | Profil, mot de passe et adresses |
+| Assistant IA | Questions sur les produits et la boutique, historique des conversations. Nécessite Azure OpenAI : voir [docs/ASSISTANT.md](docs/ASSISTANT.md) |
 
 Les prix sont affichés en dirhams (DH). La livraison coûte 59 DH. Elle est offerte dès 1 000 DH d'achat après remise. Ces valeurs se règlent dans la section `Store` de `appsettings.json`.
 
@@ -156,6 +157,7 @@ Ainsi, deux clients ne peuvent pas acheter le même dernier exemplaire.
 | Accès aux données | Entity Framework Core 10 |
 | Base de données | Microsoft SQL Server (LocalDB par défaut) |
 | Authentification | ASP.NET Core Identity |
+| Assistant | Azure OpenAI (facultatif) |
 | Interface | Razor, HTML5, CSS3, Bootstrap 5, Bootstrap Icons, JavaScript natif, jQuery Validation (formulaires) |
 | Outils | Visual Studio 2026, Git, GitHub |
 
@@ -168,6 +170,7 @@ Cartly_Solution/
 ├── .gitignore
 ├── dotnet-tools.json               Version de l'outil dotnet-ef
 ├── docs/
+│   ├── ASSISTANT.md                Fonctionnement et configuration de l'assistant
 │   ├── CONCEPTION.md               Diagrammes et décisions techniques
 │   ├── CREDITS.md                  Auteurs des photos
 │   ├── MIGRATIONS.md               Guide des migrations
@@ -214,7 +217,7 @@ La base s'appelle `DB_Cartly`. Elle contient 26 tables, dont celles d'Identity e
 | Stock | `StockMovements` | Entrées et sorties |
 | Client | `Addresses`, `Carts`, `CartItems`, `Favorites`, `Reviews` | Données du client |
 | Vente | `Orders`, `OrderItems`, `OrderStatusHistories`, `Payments`, `Promotions` | Commandes, paiements et codes promo |
-| Assistant | `ChatConversations`, `ChatMessages` | Tables prêtes pour un futur assistant, pas encore utilisées |
+| Assistant | `ChatConversations`, `ChatMessages` | Conversations des clients avec l'assistant |
 | Technique | `__EFMigrationsHistory` | Migrations déjà appliquées |
 
 ### Relations principales

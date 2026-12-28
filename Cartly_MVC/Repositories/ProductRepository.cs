@@ -113,6 +113,23 @@ public class ProductRepository : IProductRepository
         return await ToCards(products).ToListAsync();
     }
 
+    // ---------- Assistant ----------
+
+    public async Task<List<Product>> GetCatalogAsync(int maxCount)
+    {
+        return await VisibleProducts
+            .Include(p => p.Category)
+            .Include(p => p.Brand)
+            .OrderBy(p => p.Name)
+            .Take(maxCount)
+            .ToListAsync();
+    }
+
+    public async Task<List<ProductCardViewModel>> GetByIdsAsync(List<int> productIds)
+    {
+        return await ToCards(VisibleProducts.Where(p => productIds.Contains(p.ProductId))).ToListAsync();
+    }
+
     // ---------- Administration ----------
 
     public async Task<Product?> FindAsync(int productId) => await _context.Products.FindAsync(productId);

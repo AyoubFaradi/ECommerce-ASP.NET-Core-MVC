@@ -1,0 +1,57 @@
+@inject IAIChatService Assistant
+@{
+    bool isCustomer = User.IsInRole(AppRoles.Customer);
+    bool isVisitor = User.Identity?.IsAuthenticated != true;
+}
+@* L'assistant est réservé aux clients. Un visiteur voit une invitation à se connecter. *@
+@if (isCustomer || isVisitor)
+{
+    <button type="button" id="chat-toggle" class="chat-toggle d-print-none" aria-expanded="false" aria-controls="chat" aria-label="Ouvrir l'assistant">
+        <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+    </button>
+    <section id="chat" class="chat d-print-none" aria-label="Assistant @Store.Value.Name" hidden
+             data-send-url="@Url.Action("Send", "Chat", new { area = "" })"
+             data-history-url="@Url.Action("History", "Chat", new { area = "" })"
+             data-messages-url="@Url.Action("Messages", "Chat", new { area = "" })"
+             data-delete-url="@Url.Action("Delete", "Chat", new { area = "" })"
+             data-product-url="@Url.Action("Details", "Products", new { area = "" })">
+        <header class="chat-header">
+            <div class="flex-grow-1">
+                <h2>Assistant @Store.Value.Name</h2>
+                <p>Réponses générées par une IA</p>
+            </div>
+            @if (isCustomer)
+            {
+                <button type="button" id="chat-new" aria-label="Nouvelle conversation" title="Nouvelle conversation"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+                <button type="button" id="chat-history" aria-label="Mes conversations" title="Mes conversations"><i class="bi bi-clock-history" aria-hidden="true"></i></button>
+            }
+            <button type="button" id="chat-close" aria-label="Fermer l'assistant" title="Fermer"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </header>
+
+        @if (isCustomer)
+        {
+            <div id="chat-messages" class="chat-body" role="log" aria-live="polite">
+                <p class="chat-bubble">Bonjour ! Je peux vous renseigner sur les produits, les prix et le fonctionnement de la boutique.</p>
+                @if (!Assistant.IsConfigured)
+                {
+                    <p class="chat-notice">L'assistant n'est pas encore configuré : il ne peut pas répondre pour le moment.</p>
+                }
+            </div>
+            <ul id="chat-conversations" class="chat-body list-unstyled mb-0" hidden></ul>
+            <form id="chat-form" class="chat-form" asp-area="" asp-controller="Chat" asp-action="Send" method="post">
+                <input id="chat-input" name="Message" class="form-control" maxlength="500" autocomplete="off" required
+                       placeholder="Votre question" aria-label="Votre question" disabled="@(!Assistant.IsConfigured)" />
+                <button class="btn btn-primary" aria-label="Envoyer" disabled="@(!Assistant.IsConfigured)"><i class="bi bi-send" aria-hidden="true"></i></button>
+            </form>
+        }
+        else
+        {
+            <div class="chat-body">
+                <p class="chat-bubble">Bonjour ! Connectez-vous pour me poser vos questions et retrouver vos conversations.</p>
+                <a class="btn btn-primary" asp-area="" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">Se connecter</a>
+                <a class="btn btn-link" asp-area="" asp-controller="Account" asp-action="Register">Créer un compte</a>
+            </div>
+        }
+    </section>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

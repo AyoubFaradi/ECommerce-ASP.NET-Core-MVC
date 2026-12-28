@@ -27,6 +27,8 @@
 | Sécurité | Jeton antiforgery obligatoire, redirection externe bloquée, texte malveillant encodé, faux fichier PNG refusé, adresse d'un autre client refusée |
 | Formulaires | Messages en français affichés dans le navigateur sans envoi (inscription et produit), prix décimal accepté |
 | Accès | Un visiteur est renvoyé vers la connexion pour le profil et le mot de passe |
+| Assistant sans clé | Avis affiché, champ désactivé, erreur 503, rien enregistré |
+| Assistant avec clé | **Testé avec un faux serveur local, pas avec le vrai Azure OpenAI** : catalogue transmis, prix issus de la base, produit inconnu ignoré, historique, pannes, limite de 10 questions par minute, conversation d'un autre client refusée |
 | Rôles | Le gestionnaire accède seulement aux produits, au stock et aux commandes ; un administrateur ne peut pas désactiver son propre compte |
 | Catalogue | Recherche, filtres, prix décimaux, tri, pagination, page inexistante |
 | Totaux | 3 × 169,00 DH = 507,00 DH, remise de 10 % = 50,70 DH, livraison 59,00 DH, total 515,30 DH |
